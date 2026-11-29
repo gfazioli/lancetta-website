@@ -132,7 +132,7 @@ function NavItem({
 export function MenuBarHeader({ nav, burgerOpened, onBurgerClick, sidebar }: MenuBarHeaderProps) {
   const pathname = usePathname();
   const onHome = pathname === '/';
-  const barRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -243,7 +243,8 @@ export function MenuBarHeader({ nav, burgerOpened, onBurgerClick, sidebar }: Men
 
   return (
     <div className={classes.dock}>
-      <header ref={barRef} className={`lan-menubar ${classes.bar}`} aria-label="Lancetta">
+      {/* A <div>: the engine's AppShell.Header around it is the page's one banner landmark. */}
+      <div ref={barRef} className={`lan-menubar ${classes.bar}`}>
         <div className={classes.left}>
           {sidebar && <SidebarToggle {...sidebar} />}
           <Link href="/" className={classes.brand} aria-label="Lancetta, home">
@@ -274,7 +275,14 @@ export function MenuBarHeader({ nav, burgerOpened, onBurgerClick, sidebar }: Men
         */}
         <MenuBarReading
           open={panelOpen}
-          onToggle={() => setPanelOpen((open) => !open)}
+          onToggle={() => {
+            // The phone's navigation sheet lies over the page, the panel's slot included: an
+            // open sheet would hide the panel this opens, and its focus with it.
+            if (burgerOpened) {
+              onBurgerClick();
+            }
+            setPanelOpen((open) => !open);
+          }}
           controls="lancetta-panel-demo"
           buttonRef={readingRef}
         />
@@ -328,7 +336,7 @@ export function MenuBarHeader({ nav, burgerOpened, onBurgerClick, sidebar }: Men
           </button>
           <TabletNav nav={nav} />
         </div>
-      </header>
+      </div>
 
       <PanelHint enabled={onHome} open={panelOpen} onOpen={() => setPanelOpen(true)} />
 
