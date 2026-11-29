@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { PROMPT_OPEN_ATTRIBUTE } from '@/components/NewsletterSignup/prompt-open';
 import { act, fireEvent, render, screen } from '@/test-utils';
 import { DELAY_MS, dismissGuide, guideMemory, markPanelOpened, registerPanelOpener } from './guide';
@@ -231,6 +232,49 @@ describe('ScrollGuide', () => {
     expect(screen.getByText(HERO_LINE)).toBeInTheDocument();
     rowPassed();
     expect(screen.queryByText(HERO_LINE)).toBeNull();
+  });
+
+  it('leaves the keyboard on the panel when its sentence opens it', () => {
+    // The header's order (netfox-website#149): the panel opens, `PanelHint`,
+    // a child of the header, marks it opened, which closes this bubble and
+    // hands its focus to the figure; then the header's own effect focuses the
+    // panel. A child's effects run before its parent's, so the panel has the
+    // last word, as it must.
+    function MarksOpened() {
+      useEffect(() => markPanelOpened(), []);
+      return null;
+    }
+    function Header() {
+      const [open, setOpen] = useState(false);
+      const panel = useRef<HTMLDivElement>(null);
+      useEffect(() => registerPanelOpener(() => setOpen(true)), []);
+      useEffect(() => {
+        if (open) {
+          panel.current?.focus({ preventScroll: true });
+        }
+      }, [open]);
+      return open ? (
+        <div>
+          <MarksOpened />
+          <div ref={panel} tabIndex={-1} role="dialog" aria-label="Lancetta’s panel" />
+        </div>
+      ) : null;
+    }
+    onAPhone();
+    render(
+      <>
+        <Header />
+        <Page />
+      </>
+    );
+    wait(DELAY_MS);
+    rowOnScreen();
+    wait(CORNER_IN_MS + HOP_MS);
+    const sentence = screen.getByRole('button', { name: HERO_LINE });
+    act(() => sentence.focus());
+    fireEvent.click(sentence);
+    expect(screen.queryByText(HERO_LINE)).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole('dialog', { name: 'Lancetta’s panel' }));
   });
 
   it('says nothing on a phone once the panel has been opened', () => {
