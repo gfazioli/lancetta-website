@@ -113,6 +113,19 @@
   }
 }
 
+/*
+ * The docs engine's button that brings a collapsed sidebar back, at the start
+ * of the bar on docs pages: its own colours (the gray of a light header) are
+ * ink on this dark fill, so it takes the bar's, as the burger does.
+ */
+.left [data-sidebar-toggle] {
+  color: rgb(255 255 255 / 80%);
+}
+
+.left [data-sidebar-toggle]:hover {
+  background-color: rgb(255 255 255 / 10%);
+}
+
 /* The left column: the mark, then the menus, the way macOS reads. */
 .left {
   display: flex;
@@ -204,9 +217,13 @@
  * The search: the engine's SearchTrigger, which opens the docs' Spotlight,
  * turned from a light box on a light page into one of the bar's own items.
  * 30px tall in a 46px bar, so there are 8px of bar above and below it; the
- * word and the shortcut from md up, the magnifier alone below.
+ * word and the shortcut from md up, the magnifier alone below. The word is
+ * `c="dimmed"`, an inline colour that no rule here outranks, so the bar
+ * redefines what "dimmed" is inside it: Mantine's on this dark fill was 3:1.
  */
 .search {
+  --mantine-color-dimmed: rgb(255 255 255 / 60%);
+
   display: flex;
   min-width: 0;
   align-items: center;
@@ -224,7 +241,6 @@
   }
 
   & :global(.mantine-Text-root) {
-    color: rgb(255 255 255 / 60%);
     font-size: rem(13px);
   }
 
