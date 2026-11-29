@@ -83,7 +83,7 @@ The Codex and Claude marks shown in the app are the vendors' own artwork, used *
 
 This repo hosts the **marketing site**, the **documentation** and, once there is one, the **release download** for Lancetta. The app source lives in a separate, private repository.
 
-It runs the same Next.js 16 + Nextra 4 + Mantine 9 template as [findergit.app](https://findergit.app) and [netfox.app](https://netfox.app); a fix that lands in one is usually a candidate for the others.
+It runs the same Next.js 16 + Mantine 9 template, docs engine included, as [findergit.app](https://findergit.app) and [netfox.app](https://netfox.app); a fix that lands in one is usually a candidate for the others.
 
 ```sh
 yarn install

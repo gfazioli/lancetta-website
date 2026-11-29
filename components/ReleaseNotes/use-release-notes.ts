@@ -84,18 +84,13 @@ export interface Release {
   tarball_url: string;
   zipball_url: string;
   /**
-   * The compiled source for `MDXRemote`, or `null` when this one body could not
-   * be compiled. Never a reason to drop the release: `rawBody` still holds it.
+   * As GitHub serves it, the markdown; once compiled, its HTML, or `null`
+   * when this one body could not be compiled. Never a reason to drop the
+   * release: `rawBody` still holds it.
    */
   body: string | null;
   /** The body exactly as GitHub published it, for the plain-text fallback. */
   rawBody?: string;
-}
-
-export interface TOC {
-  value: string;
-  depth: string;
-  id: string;
 }
 
 /**
@@ -110,7 +105,7 @@ export function useReleaseNotes(initial: Release[] = []) {
 
   const [compiledReleases, setCompiledReleases] = useState<Release[]>(initial);
   // True once the list is FINAL: compiled, or confirmed empty. `isLoading` is
-  // SWR's and goes false the moment the API answers, while the MDX compile
+  // SWR's and goes false the moment the API answers, while the compile
   // that fills `compiledReleases` is still running -- so for a moment the
   // caller sees "not loading" and "no releases" at once. The first version of
   // the component papered over that by treating an empty list as loading, and
@@ -134,7 +129,7 @@ export function useReleaseNotes(initial: Release[] = []) {
     if (!prebuilt && data && !isLoading) {
       const releases: Release[] = Array.isArray(data.releases) ? data.releases : [];
       if (releases.length === 0) {
-        // Nothing to compile, so the compiler's 1.3 MB chunk is not fetched to compile it.
+        // Nothing to compile, so the compiler's chunk is not fetched to compile it.
         setCompiledReleases([]);
         setReady(true);
         return;
@@ -142,13 +137,13 @@ export function useReleaseNotes(initial: Release[] = []) {
       const fetchReleases = async () => {
         try {
           // Imported here, on the fallback, and nowhere else in the browser: the
-          // module brings nextra's MDX compiler, and a static import put it in the
-          // client JavaScript of EVERY page, a 1.5 MB chunk (456 KB compressed)
-          // that the home page downloaded and never ran (2026-09-29). The build
-          // compiles the releases on the server, so this runs only when it could
-          // not.
+          // module brings the Markdown compiler, which no page needs while the
+          // build compiles the releases on the server (a static import of the
+          // MDX compiler this replaced put a 1.5 MB chunk, 456 KB compressed, in
+          // the client JavaScript of EVERY page, 2026-09-29). This runs only
+          // when the build could not.
           const { compileReleaseBodies } = await import('./load-releases');
-          setCompiledReleases(await compileReleaseBodies(releases));
+          setCompiledReleases(compileReleaseBodies(releases));
         } catch (err) {
           // The chunk did not load. The releases were fetched all the same, so they
           // are shown as the text GitHub published, as one body that will not

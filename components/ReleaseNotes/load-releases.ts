@@ -1,48 +1,78 @@
-import { compileMdx } from 'nextra/compile';
+import GithubSlugger from 'github-slugger';
+import { Marked, Renderer } from 'marked';
 import config from '@/config';
+import { COPY_BUTTON_ATTRIBUTE } from './copy-button';
 import { plainRelease } from './plain-release';
 import type { Release } from './use-release-notes';
 
+/** Turns one release body into HTML. */
+export type ReleaseCompiler = (markdown: string) => string;
+
 /**
- * A release body is MARKDOWN, not MDX, and compiling it as MDX is what took this
- * page down on 2026-09-19: Lancetta 0.3.3 quotes an agent's raw error object,
- * `{ code = "-32600"; message = "Invalid request" }`, and in MDX a brace opens a
- * JavaScript expression -- `Could not parse expression with acorn`. Measured with
- * this same compiler: as `mdx` that body throws while 0.3.2 and 0.3.1 compile, and
- * as `md` all three pass, along with a body carrying `<br/>`, an autolink and
- * `Array<String>` in prose. Nothing in these notes is ever meant as JSX, so the
- * format is not a workaround, it is the correct reading of the input.
+ * A release body is MARKDOWN, not MDX. In MDX a brace opens a JavaScript
+ * expression, and that took lancetta.app's release notes down on 2026-09-19
+ * the minute a release quoted an agent's raw error object
+ * (`{ code = "-32600"; ... }`). `marked` reads Markdown only, GitHub's flavour,
+ * so nothing in a body is ever JSX. The bodies are this repository's own
+ * releases, written by its owner: trusted content, rendered as HTML.
+ *
+ * Two things Nextra's compiler gave a body, kept: every heading its anchor,
+ * GitHub's slug of its text, counted per release (`#verify-this-download`), and
+ * every code block a copy button, for the checksum and the command that
+ * verifies it. The anchor is an empty element inside the heading, not the
+ * heading's own id: the docs engine's table of contents lists every heading
+ * with an id, and it lists the releases, not the sections inside each one.
  */
-const MARKDOWN: Parameters<typeof compileMdx>[1] = { mdxOptions: { format: 'md' } };
+export const compileMarkdown: ReleaseCompiler = (markdown) => {
+  const slugger = new GithubSlugger();
+  const compiler = new Marked({
+    gfm: true,
+    renderer: {
+      heading(token) {
+        const id = slugger.slug(this.parser.parseInline(token.tokens, this.parser.textRenderer));
+        return Renderer.prototype.heading
+          .call(this, token)
+          .replace(/^<h(\d)>/, `<h$1><span id="${id}" class="release-anchor"></span>`);
+      },
+      code(token) {
+        const block = Renderer.prototype.code.call(this, token);
+        // Out of the docs search, as Nextra kept every code block: a release's commands
+        // ranked it above the page that explains them.
+        return `<div class="release-code" data-pagefind-ignore>${block}<button type="button" ${COPY_BUTTON_ATTRIBUTE}>Copy</button></div>\n`;
+      },
+      // A link out of the site opens a new tab, as every external link in the docs does.
+      link(token) {
+        const html = Renderer.prototype.link.call(this, token);
+        return /^https?:\/\//.test(token.href)
+          ? html.replace(/^<a /, '<a target="_blank" rel="noopener noreferrer" ')
+          : html;
+      },
+    },
+  });
+  return compiler.parse(markdown, { async: false });
+};
 
 /**
  * Compile every body, and let one bad body cost only its own formatting.
  *
- * The compiler is injected so a test can drive the failing branch without asking
- * jsdom to load nextra's compiler. Moved here from the hook on 2026-09-24, when
- * the build started compiling the releases too: this module has no React in it,
- * so the page can import it on the server. The `try` is the whole point: these bodies are
- * written on GitHub, after the site is built and by hand, so they are the least
- * trusted input on the site -- and until today a single one of them that would
- * not parse rejected the `Promise.all`, left the hook's `ready` false for ever,
- * and hid the OTHER releases behind a skeleton that never resolved.
+ * A body is written by hand on GitHub AFTER the site is built, so it is the
+ * least trusted input on the site. Compiled at build time, an uncaught failure
+ * would now fail the page for everyone; caught here, that release falls back to
+ * its raw text and the others render. The compiler is injected so a test can
+ * drive the failing branch.
  */
-export async function compileReleaseBodies(
+export function compileReleaseBodies(
   releases: Release[],
-  compile: typeof compileMdx = compileMdx
-): Promise<Release[]> {
-  return Promise.all(
-    releases.map(async (release) => {
-      const plain = plainRelease(release);
-      try {
-        return { ...plain, body: await compile(plain.rawBody, MARKDOWN) };
-      } catch {
-        // Shown as plain text rather than dropped. A release nobody can read is
-        // still better than a release nobody is told about.
-        return plain;
-      }
-    })
-  );
+  compile: ReleaseCompiler = compileMarkdown
+): Release[] {
+  return releases.map((release) => {
+    const plain = plainRelease(release);
+    try {
+      return { ...plain, body: compile(plain.rawBody) };
+    } catch {
+      return plain;
+    }
+  });
 }
 
 /**
@@ -102,7 +132,7 @@ export async function loadReleases(fetchImpl: typeof fetch = fetch): Promise<Rel
     if (!response.ok) {
       return [];
     }
-    return await compileReleaseBodies(appReleases(await response.json()));
+    return compileReleaseBodies(appReleases(await response.json()));
   } catch {
     return [];
   }

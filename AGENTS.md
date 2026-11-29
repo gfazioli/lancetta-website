@@ -40,6 +40,17 @@ Anything read off a screenshot is **not** a claim and must not become one: the c
 - Sections: 01 `getting-started` (Install) · 02 `suggestions` (What a suggestion says) · 03 `the-menu` · 04 `the-notch` (Collapsed) · 05 `widgets` (Adding them).
 - Posters are `public/tutorials/lancetta-tutorial-NN.jpg`, 1280x720, the film's opening card, through ImageOptim.
 
+## The docs engine
+
+Since 2026-11-29 the docs run on the engine of `next-app-mantine-docs-template` (`Mantine Extensions/` workspace), not Nextra: `@next/mdx` with the content in `content/` and Nextra's `_meta` format, every piece of the interface a Mantine component. The template's `CLAUDE.md` says how it works. Removing Nextra removed `zod` (its only path) and `nextra-theme-docs`.
+
+- **Copied from the template, byte for byte** (check with `diff -r` against it): `lib/docs/`, `lib/mdx/`, `components/shell/` (all but `DocsFooter`), `components/docs/`, `components/ColorSchemeControl/`, `components/Link/`, `app/docs/[[...slug]]/page.tsx`, `app/not-found.tsx`, `app/api/search/` (`route.server.ts`, `page-url.ts` and its test), and the MDX block of `next.config.mjs`. A fix there goes to the template first, then here and to findergit-website and netfox-website in the same work; never edit them for this site alone.
+- **The site's own**: `mdx-components.tsx` (the engine's elements, plus `Kbd`, `Callout`, `Tutorial` without an import, and `img` = `DocsImage`), the rest of `next.config.mjs`, `components/MantineNavBar/` (the name the shell imports: it draws `MenuBarHeader`), `MantineFooter` under every page, docs included, `config/index.ts` (`docs`, `links`), `app/layout.tsx` (forced light, no banner), `app/global.css` (the header strip made transparent at the bar's 46px, the docs' heading faces, the active sidebar row).
+- **The header is the menu bar, not a strip**: `app/global.css` sets AppShell's header to `--lan-bar-height` and takes its background and pointer events away, so the bar hangs from the top edge and the hero's wash runs behind it from y=0. Below 62em its hamburger opens the engine's sheet; from 62em to 75em, where the bar's menus are hidden and the sidebar is the desktop one, it drops the `app/_meta.tsx` links as a menu.
+- **No `<main>` in a page**: the shell's `AppShell.Main` is every page's `main`.
+- **Every Markdown picture is a `/public` path**, imported by the engine's `remark-static-images` and drawn by `DocsImage`: zoomable, a 2x capture at its size in points, with `sizes` for the engine's column (`docsSizes`). The first one on a page is eager and high priority (`remark-first-image-eager`), so a lead picture is plain Markdown. A layout change in `components/shell` changes that column: update `STRETCHES` with it.
+- **Release notes** are compiled at build time with `marked` (`load-releases.ts`) and join the table of contents through `data-toc-entry`; the hook's runtime fallback loads the compiler only when the build could not reach GitHub.
+
 ## Read before you change
 
 | Working on | Read first |

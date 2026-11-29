@@ -3,28 +3,34 @@
 // `node scripts/mantine-css.mjs --write`, which says how they are found.
 import '@/theme/mantine.css';
 // !! The order of these imports is important !!
+// The docs engine's code blocks (CodeHighlight) and search (Spotlight).
+import '@mantine/code-highlight/styles.css';
+import '@mantine/spotlight/styles.css';
 import '@gfazioli/mantine-marquee/styles.css';
 import '@gfazioli/mantine-text-animate/styles.css';
 import '@gfazioli/mantine-scene/styles.css';
 // Mantine theme overrides (body background, marquee fade edges, etc.)
 import '@/theme/global.css';
+// The site's rules over the engine's shell, in the same render-blocking request
+// as the theme: imported last, after the components, it is a request of its own.
+import './global.css';
 
+import type { Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/react';
 import { Source_Sans_3, Source_Serif_4 } from 'next/font/google';
-import { Layout } from 'nextra-theme-docs';
-import { Head } from 'nextra/components';
-import { getPageMap } from 'nextra/page-map';
 import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
 // !! End of important imports !!
 
 import { MantineFooter } from '@/components';
-import { MenuBarHeader } from '@/components/MenuBarHeader/MenuBarHeader';
 import { NewsletterModal } from '@/components/NewsletterSignup/NewsletterModal';
+import { DocsSearch } from '@/components/shell/DocsSearch/DocsSearch';
+import { SiteShell } from '@/components/shell/SiteShell/SiteShell';
 import { WebsiteJsonLd } from '@/components/StructuredData/StructuredData';
 import config from '@/config';
+import { getDocs } from '@/lib/docs/content';
+import { SIDEBAR_COLLAPSED_SCRIPT } from '@/lib/docs/sidebar';
+import { getTopNav } from '@/lib/docs/top-nav';
 import { theme } from '../theme';
-
-import './global.css';
 
 /*
  * The site's two faces, self-hosted by `next/font` — no request leaves the
@@ -99,9 +105,16 @@ const bodyItalic = Source_Sans_3({
 
 export const metadata = config.metadata;
 
+// The page's own white (--lan-body, theme/global.css), which tints the
+// browser's own chrome on a phone. Nextra wrote its defaults here, a near-black
+// for a system in dark mode included, on a site that is light only.
+export const viewport: Viewport = { themeColor: '#ffffff' };
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const pageMap = await getPageMap();
-  const { nextraLayout, head } = config;
+  const { tree } = await getDocs();
+  const { head } = config;
+  // One footer under every page, docs included, as on the Nextra site.
+  const footer = <MantineFooter year={new Date().getFullYear()} />;
 
   return (
     // `data-scroll-behavior`: the stylesheet makes <html> scroll smoothly (for
@@ -118,7 +131,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       {...mantineHtmlProps}
       className={`${display.variable} ${displayItalic.variable} ${body.variable} ${bodyItalic.variable}`}
     >
-      <Head>
+      <head>
         {/*
           Forced, not defaulted. The site is light-only: `forceColorScheme`
           makes the pre-hydration script write `light` whatever is in local
@@ -147,32 +160,24 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           regression (and a Lighthouse flag). Let the default stand so
           users can zoom.
         */}
-      </Head>
+        <script dangerouslySetInnerHTML={{ __html: SIDEBAR_COLLAPSED_SCRIPT }} />
+      </head>
       <body>
         <MantineProvider theme={theme} forceColorScheme="light">
           {/*
-            `navbar` is OUR bar. Nextra renders whatever is in this slot in
-            place of its own `<Navbar>`, so the default header is gone rather
-            than hidden — which is why `MenuBarHeader` has to carry the two
-            things that bar used to: the search, and the hamburger that opens
-            the sidebar on a phone.
+            The header is OUR bar: the engine's SiteShell draws
+            `components/MantineNavBar`, which is Lancetta's menu bar
+            (MenuBarHeader) with the search and the sidebar's buttons in it.
 
             No `banner`: the bar is attached to the top edge, and a strip
             above it would push it down and break exactly that. What the
             banner announced (the current version) is in the hero's meta line
             and on the releases page.
           */}
-          <Layout
-            navbar={<MenuBarHeader />}
-            pageMap={pageMap}
-            docsRepositoryBase={nextraLayout.docsRepositoryBase}
-            footer={<MantineFooter year={new Date().getFullYear()} />}
-            sidebar={nextraLayout.sidebar}
-            darkMode={false}
-            nextThemes={{ defaultTheme: 'light', forcedTheme: 'light' }}
-          >
+          <SiteShell tree={tree} nav={getTopNav()} docsFooter={footer} siteFooter={footer}>
             {children}
-          </Layout>
+          </SiteShell>
+          <DocsSearch />
           <NewsletterModal />
         </MantineProvider>
         <WebsiteJsonLd />
