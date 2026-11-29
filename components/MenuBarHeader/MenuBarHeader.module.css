@@ -150,7 +150,7 @@
  * Hidden until 75em, where the hamburger takes over. Not `md`: between 768 and
  * ~1100 the left column is narrower than the menus need, and the bar's own
  * template is what says so. The site already drew this line — the old global
- * stylesheet forced Nextra's hamburger below 1200 for the same reason.
+ * stylesheet forced the hamburger below 1200 for the same reason.
  */
 .menus {
   display: none;
@@ -201,18 +201,37 @@
 }
 
 /*
- * A hairline before the status items, the way macOS separates the menus from
- * the status area. Drawn on the search box's start edge so it moves with it.
+ * The search: the engine's SearchTrigger, which opens the docs' Spotlight,
+ * turned from a light box on a light page into one of the bar's own items.
+ * 30px tall in a 46px bar, so there are 8px of bar above and below it; the
+ * word and the shortcut from md up, the magnifier alone below.
  */
 .search {
-  --nextra-search-width: 0;
-
   display: flex;
   min-width: 0;
   align-items: center;
 
-  @media (max-width: 64em) {
-    display: none;
+  & > button {
+    height: rem(30px);
+    border-color: rgb(255 255 255 / 14%);
+    border-radius: rem(8px);
+    background-color: rgb(255 255 255 / 7%);
+    color: rgb(255 255 255 / 92%);
+  }
+
+  & > button:hover {
+    border-color: rgb(255 255 255 / 32%);
+  }
+
+  & :global(.mantine-Text-root) {
+    color: rgb(255 255 255 / 60%);
+    font-size: rem(13px);
+  }
+
+  & :global(.mantine-Kbd-root) {
+    border-color: rgb(255 255 255 / 16%);
+    background-color: rgb(255 255 255 / 8%);
+    color: rgb(255 255 255 / 70%);
   }
 }
 
@@ -502,8 +521,15 @@ button.reading {
   background-color: rgb(255 255 255 / 10%);
 }
 
-@media (max-width: 74.99em) {
-  .burger {
+/* The phone's sheet below md, the links' menu from md to the bar's menus. */
+@media (max-width: 61.99em) {
+  .burger[data-scope='sheet'] {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 62em) and (max-width: 74.99em) {
+  .burger[data-scope='menu'] {
     display: inline-flex;
   }
 }

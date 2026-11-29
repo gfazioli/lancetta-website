@@ -11,11 +11,6 @@ jest.mock('./use-release-notes', () => ({
   useReleaseNotes: jest.fn(),
 }));
 
-// The MDX body renderer pulls in nextra's runtime, which jsdom cannot load and the
-// empty and loading screens never reach. A stub keeps the list screen renderable.
-jest.mock('nextra/mdx-remote', () => ({ MDXRemote: () => null }), { virtual: true });
-jest.mock('../../mdx-components', () => ({ useMDXComponents: () => ({}) }));
-
 const mocked = useReleaseNotes as jest.MockedFunction<typeof useReleaseNotes>;
 
 describe('ReleaseNotes', () => {

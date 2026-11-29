@@ -1,7 +1,7 @@
 'use client';
 
+import { useEffect } from 'react';
 import { IconBrandGithub, IconPackage, IconRocket } from '@tabler/icons-react';
-import { MDXRemote } from 'nextra/mdx-remote';
 import {
   Alert,
   Anchor,
@@ -13,10 +13,26 @@ import {
   Stack,
   Text,
   Timeline,
+  TimelineItem,
+  Typography,
 } from '@mantine/core';
 import config from '@/config';
-import { useMDXComponents } from '@/mdx-components';
+import { TOC_REFRESH_EVENT } from '@/lib/docs/routes';
+import { copyFromButton } from './copy-button';
 import { useReleaseNotes, type Release } from './use-release-notes';
+import classes from './ReleaseNotes.module.css';
+
+/**
+ * A release's line in the page's table of contents: `v0.70.0 - Nov, 2026`. The
+ * month of the date the timeline shows beside it, for the same reasons
+ * (`formatReleaseDate`): published, not created, and in UTC.
+ */
+function tocLabel(release: Release): string {
+  const month = new Date(release.published_at ?? release.created_at)
+    .toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+    .replace(' ', ', ');
+  return `${release.tag_name} - ${month}`;
+}
 
 /**
  * What the page says while there is nothing to list. Tied to `config.app.released`
@@ -52,11 +68,19 @@ export function NoReleasesYet() {
  * `initialReleases` is what the build compiled, so the releases are in the
  * served HTML for crawlers and the browser makes no request. Without it (the
  * build could not reach GitHub) the component fetches at runtime instead.
+ *
+ * Each release joins the docs engine's table of contents (`data-toc-entry`).
+ * The built ones are in the page when it reads it; the ones fetched at runtime
+ * arrive after, so it is asked to read the page again.
  */
 export function ReleaseNotes({ initialReleases }: { initialReleases?: Release[] }) {
   const { data, error, isLoading, ready } = useReleaseNotes(initialReleases);
 
-  const components = useMDXComponents();
+  useEffect(() => {
+    if (data.length > 0 && data !== initialReleases) {
+      window.dispatchEvent(new Event(TOC_REFRESH_EVENT));
+    }
+  }, [data, initialReleases]);
 
   if (error) {
     return (
@@ -88,13 +112,16 @@ export function ReleaseNotes({ initialReleases }: { initialReleases?: Release[] 
   }
 
   return (
-    <Stack mt={24}>
+    <Stack mt={24} onClick={(event) => copyFromButton(event.target)}>
       <Timeline active={1} bulletSize={32} lineWidth={4}>
         {data.map((release: Release) => (
-          <Timeline.Item
+          <TimelineItem
             id={release.tag_name}
-            className="x:tracking-tight x:target:animate-[fade-in_1.5s]"
+            className={classes.item}
             key={release.id}
+            data-toc-entry
+            data-toc-depth={3}
+            data-toc-value={tocLabel(release)}
             bullet={<IconPackage size={20} />}
             title={<Badge size="xl">{release.tag_name}</Badge>}
           >
@@ -102,7 +129,9 @@ export function ReleaseNotes({ initialReleases }: { initialReleases?: Release[] 
               {release.displayDate}
             </Text>
             {release.body ? (
-              <MDXRemote compiledSource={release.body} components={components} />
+              <Typography className={classes.body}>
+                <div dangerouslySetInnerHTML={{ __html: release.body }} />
+              </Typography>
             ) : (
               // A body that would not compile is shown as it was written, rather
               // than dropped or swallowed. See `compileReleaseBodies`: before
@@ -111,7 +140,7 @@ export function ReleaseNotes({ initialReleases }: { initialReleases?: Release[] 
                 {release.rawBody}
               </Text>
             )}
-          </Timeline.Item>
+          </TimelineItem>
         ))}
       </Timeline>
       <Button

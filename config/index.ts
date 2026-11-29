@@ -1,3 +1,6 @@
+// The Undolog Discord's invite, read by `community` and by the sidebar's `links`.
+const DISCORD_INVITE = 'https://discord.gg/rdWu5yFCR6';
+
 export default {
   metadata: {
     title: {
@@ -51,18 +54,31 @@ export default {
       canonical: './',
     },
   },
-  nextraLayout: {
-    docsRepositoryBase: 'https://github.com/gfazioli/lancetta-website/tree/main/content/',
+  docs: {
+    // No "Edit this page" link. Nextra drew one from `docsRepositoryBase`,
+    // and it was a 404 on every page (`tree/main/content//content/…`): the
+    // site's feedback goes to feedback@, not to pull requests.
+    editUrlBase: '',
     sidebar: {
       defaultMenuCollapseLevel: 1,
+      // At the foot of the sidebar, as on Nextra; a collapsed sidebar comes back from the header.
+      toggle: 'sidebar' as 'header' | 'sidebar',
     },
+    // The site is light only (app/layout.tsx): no switch to offer.
+    colorSchemeControl: false as boolean,
+  },
+  // The sidebar's foot: the public website repository (the app's is private)
+  // and the community's Discord.
+  links: {
+    github: 'https://github.com/gfazioli/lancetta-website',
+    discord: DISCORD_INVITE,
+    discordLabel: 'Join us on Discord',
   },
   head: {
     mantine: {
-      // LIGHT ONLY (2026-09-19). There is no scheme switch on the site any
-      // more: Mantine is forced light in `app/layout.tsx` and Nextra's own
-      // switch is turned off there with `darkMode={false}`. This value is
-      // what the pre-hydration script writes, so it has to agree with both.
+      // LIGHT ONLY (2026-09-19). There is no scheme switch on the site:
+      // Mantine is forced light in `app/layout.tsx`. This value is what the
+      // pre-hydration script writes, so it has to agree with it.
       defaultColorScheme: 'light',
       nonce: '8IBTHwOdqNKAWeKl7plt8g==',
     },
@@ -79,7 +95,7 @@ export default {
     maxReleases: 10,
     // release.sh will name every app release "Lancetta X.Y.Z"; the feed keeps
     // only releases with this name prefix, so a website-internal release (the
-    // Mantine/Nextra template tags its own) never appears in the app's notes.
+    // site template tags its own) never appears in the app's notes.
     appReleaseNamePrefix: 'Lancetta',
     displayCount: 3,
   },
@@ -125,7 +141,7 @@ export default {
   // reads the invite from here, except `content/faq.mdx`, whose plain markdown
   // link is what gets the docs' link style.
   community: {
-    discord: 'https://discord.gg/rdWu5yFCR6',
+    discord: DISCORD_INVITE,
     // The app version current when the server opened. The home page's "Just
     // opened" badge decays from it (`isRecent`): gone two minor releases on,
     // with no one having to remember it.
