@@ -55,7 +55,6 @@ export default withMDX(
     pageExtensions: ['tsx', 'ts', 'server.ts'],
     reactStrictMode: false,
     cleanDistDir: true,
-    agentRules: false, // <-- Don't let `next dev` append its block to AGENTS.md (since Next.js v16.3)
     // AVIF first, WebP for a browser that cannot take it. Encoded the way Next
     // does it (WebP q75 against AVIF q47, effort 3), the home page's pictures
     // came out 29-31% smaller: 186 -> 132 KiB at a phone's width, 239 -> 164
