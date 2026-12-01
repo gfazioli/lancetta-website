@@ -1,0 +1,49 @@
+---
+title: "Claude Code is slow or using a lot of memory: what to check"
+description: "What Anthropic documents for high CPU or memory in Claude Code, and where Lancetta shows what loads, what is running and what is left behind."
+---
+
+# Claude Code is slow or using a lot of memory
+
+Anthropic documents the fixes for high CPU or memory in Claude Code, and most of them are about the size of the conversation. Lancetta does not measure Claude Code's own memory or CPU. It shows three things around it: what every session loads before your first prompt, how many sessions are working at once, and the background processes an agent leaves behind.
+
+*Checked against Anthropic's Claude Code documentation on 1 December 2026. Behaviour, limits and commands are Anthropic's to set and they change: the pages in [Sources](#sources) are the authority, and this one is not.*
+
+## What Anthropic says to do
+
+From the [troubleshooting page](https://code.claude.com/docs/en/troubleshooting#high-cpu-or-memory-usage), under High CPU or memory usage:
+
+1. Use `/compact` regularly to reduce context size. If it answers `Not enough messages to compact.`, the conversation has too few turns to summarize, which can happen with a full context when a single large paste filled it.
+2. Close and restart Claude Code between major tasks.
+3. Consider adding large build directories to your `.gitignore` file.
+4. Restart with `claude --safe-mode` to check whether a plugin, MCP server or hook is the source. If usage drops, the page links to how to find which one.
+
+Also on that page:
+
+- **A warning at 2.5 GB.** If a session's heap memory passes 2.5 GB, a critical memory usage warning appears. To free the memory, restart Claude Code and run `claude --continue` to resume the conversation in a fresh process. Outside fullscreen rendering, `/compact` frees memory too.
+- **If memory stays high**, `/heapdump` writes a heap snapshot and a diagnostics file to `~/Desktop`. The snapshot contains every string in the process, including your full conversation and credentials, so the page says not to attach it to a public issue; the diagnostics file carries statistics only.
+- **If it hangs**, press Ctrl+C, and if it is unresponsive close the terminal and run `claude --resume` in the same directory.
+- **For an automated check**, `/doctor` inspects your installation, settings, extensions and context usage, and `/mcp` shows MCP server status.
+- **When auto-compaction stops with a thrashing error**, a file or tool output keeps refilling the context. `/context` shows whether the messages or what loads at session start take the room, and the page says to trim what loads at startup in the second case.
+
+The [costs page](https://code.claude.com/docs/en/costs#why-usage-climbs-in-a-long-session) adds that a session open for hours resends its whole conversation with every request, and that scheduled tasks, background command check-ins, subagents and agent teammates each send requests of their own.
+
+## Where Lancetta helps, and where it does not
+
+Lancetta is a menu-bar app that reads each agent's quota and tells you when and how to use the agent. It is not affiliated with Anthropic.
+
+- **What every session loads.** The [Maintenance](/docs/maintenance#what-loads-at-each-start) pane lists the files your agents read before your first prompt (CLAUDE.md, AGENTS.md, rules, the memory index) and shows the heaviest start against the size at which Claude Code warns. It flags what is oversized, ignored or never loaded, and shows each fix before applying it. A start that loads a lot leaves less room for the work, which is the case the troubleshooting page sends you to trim.
+- **How many sessions are working.** The [Sessions](/docs/sessions) pane keeps your Claude Code and Codex sessions on one wall, which are working and which wait on you. Several sessions working side by side also spend a window together, and the [stop suggestion](/docs/suggestions#what-helps) says so when that is the case.
+- **What agents leave running.** Codex starts background processes that can outlive their sessions, and Lancetta finds the ones whose working directory no longer exists and closes them after showing you the list ([the processes they leave behind](/docs/memory)). That is Codex's processes only: the [Processes pane](/docs/the-window#processes) does not look at Claude Code's memory.
+- **What it does not do.** Lancetta does not read Claude Code's heap, CPU or response time, and does not tell you which of your sessions is the heavy one. Activity Monitor shows a process's memory, and Claude Code's own `/heapdump` and `/doctor` are the tools for Claude Code itself.
+
+If you suspect the cost is quota rather than speed, [Claude Code says I hit my usage limit](/docs/claude-code-usage-limit) covers that side.
+
+## Sources
+
+All checked on 1 December 2026.
+
+- [Troubleshooting: high CPU or memory usage](https://code.claude.com/docs/en/troubleshooting#high-cpu-or-memory-usage), Claude Code documentation: `/compact`, restarting, `--safe-mode`, the 2.5 GB warning, `/heapdump`, `/doctor`, the thrashing error.
+- [Manage costs effectively: why usage climbs in a long session](https://code.claude.com/docs/en/costs#why-usage-climbs-in-a-long-session), Claude Code documentation: what a long session resends.
+
+Related: [Maintenance](/docs/maintenance), [Sessions](/docs/sessions), [glossary](/docs/glossary#session).

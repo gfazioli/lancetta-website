@@ -1,0 +1,49 @@
+---
+title: "How much of my Claude plan have I used this week?"
+description: "Where Claude shows your weekly and five-hour usage, what the numbers count, and how Lancetta keeps the week's figure, its reset and its pace in view."
+---
+
+# How much of my Claude plan have I used this week?
+
+Claude shows it in two places: Settings → Usage on claude.ai, and `/usage` inside Claude Code. Both read the same account. Lancetta keeps that reading in the menu bar and adds what the percentage alone cannot say.
+
+*Checked against Anthropic's documentation on 1 December 2026. Limits and wording are Anthropic's to set and they change: the pages in [Sources](#sources) are the authority, and this one is not.*
+
+## Where Anthropic shows it
+
+- **On claude.ai.** Anthropic's help center says you can see how much you have used and the time remaining under Current session in Settings → Usage, and your next weekly reset time in the same place ([How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)).
+- **In Claude Code.** Run `/usage`. On a Pro, Max, Ultra, Team or Enterprise plan it shows plan usage bars, and a breakdown of what counts against your plan limits with recommendations ([Manage costs effectively](https://code.claude.com/docs/en/costs#plan-usage-breakdown)). That breakdown is computed from local session history on the machine you run it on, so usage from other devices or claude.ai is not in it. If the request for your limits fails, `/usage` shows the last bars it loaded in the past 60 minutes and says how old they are.
+- **In a status line.** Claude Code hands a status-line script a `rate_limits` object that can hold a rolling `five_hour` window and a weekly `seven_day` window, each with `used_percentage` from 0 to 100 and `resets_at` in Unix epoch seconds. It is present only for claude.ai Pro, Max and Ultra subscribers, and only after the first API response ([Customize your status line](https://code.claude.com/docs/en/statusline#rate-limit-usage)).
+
+## What the numbers are
+
+- **The week is its own limit, with its own clock.** The weekly limit resets at a fixed time each week assigned to your account, and that day and time stay the same whenever you start using Claude. It is not a calendar week and not seven days from your first message.
+- **It is shared across Claude and Claude Code**, and it applies across all models. The help center says some plans also have a separate weekly limit for one model ([How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work); the plan page names it as Fable for Max and Ultra).
+- **The five-hour limit counts at the same time.** A burst of heavy activity can exhaust the weekly allowance before the five-hour window resets ([error reference](https://code.claude.com/docs/en/errors#youve-hit-your-session-limit)).
+- **Ultra plans** have a weekly limit and, for verified accounts, no five-hour limit ([Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)).
+
+For the terms, see the [glossary](/docs/glossary#7-day-window).
+
+## Where Lancetta says it, without asking
+
+Lancetta is a menu-bar app that reads each agent's quota and tells you when and how to use the agent. It is not affiliated with Anthropic. Once you have [connected Claude Code](/docs/getting-started#claude-code), it asks your Claude account the question `/usage` asks, on a schedule and on **Refresh now**, and no model is involved, so nothing is billed ([how it reads each agent](/docs/how-it-reads)).
+
+- **The week, always on screen.** The [panel](/docs/the-menu#the-rows) shows the weekly row with its percentage, bar and the time to its reset, and the [window's Limits pane](/docs/the-window#limits) shows it in full. A setting chooses whether the figures count what is used or what is left.
+- **A limit of one model, on its own row.** When your account reports one, it is drawn under its agent with the model's name and counted separately, because it is not a slice of the weekly window above it.
+- **Where the week is heading.** The [7-day chart](/docs/the-window#where-each-window-is-heading) draws the week so far with last week dotted over it. The [suggestion for the week](/docs/suggestions#the-week) and its [alert](/docs/alerts) say, with the reset beside it, when the week would run out at its average so far: *At this pace the week of Claude runs out Thursday afternoon, 2d10h before it resets.* It waits until Lancetta has watched that window turn over at least once, because a week projected from its first afternoon is a guess.
+- **Last week.** [Last week](/docs/the-window#last-week) says when the week that ended ran out and came back, or its highest reading, how many five-hour windows reached 100%, and how much of the week Lancetta did not read at all.
+- **The same in a script.** `lancetta usage --json` and `lancetta statusline` print what Lancetta last read, for a tmux strip or your own status line ([command line](/docs/command-line)). Both read Lancetta's own document: they never ask your account.
+
+The [Usage pane](/docs/the-window#usage) counts tokens, which is a different number from the plan's percentage: it rebuilds Claude's tokens from Claude Code's own transcripts on the Mac, leaves cache reads out, and does not include sessions run on another machine. Use the percentage for the limit and the tokens for what you spent your time on.
+
+## Sources
+
+All checked on 1 December 2026.
+
+- [How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work), Claude Help Center: Settings → Usage, the weekly reset, a separate limit for one model.
+- [Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan), Claude Help Center: limits shared across Claude and Claude Code, Ultra, Fable.
+- [Manage costs effectively: plan usage breakdown](https://code.claude.com/docs/en/costs#plan-usage-breakdown), Claude Code documentation: `/usage`.
+- [Customize your status line: rate limit usage](https://code.claude.com/docs/en/statusline#rate-limit-usage), Claude Code documentation: the `rate_limits` object.
+- [Error reference: You've hit your session limit](https://code.claude.com/docs/en/errors#youve-hit-your-session-limit), Claude Code documentation: both allowances count at once.
+
+Related: [Claude Code says I hit my usage limit](/docs/claude-code-usage-limit), [Codex rate limit reached](/docs/codex-rate-limit), [Alerts](/docs/alerts).

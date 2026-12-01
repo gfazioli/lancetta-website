@@ -1,0 +1,72 @@
+---
+title: "Glossary: windows, resets, pace, effort and sessions"
+description: "Definitions of the 5-hour and 7-day windows, reset, pace, effort, model limits, a session, a status line and an Agent Skill, and where Lancetta shows each."
+---
+
+# Glossary
+
+The words coding agents and Lancetta use for limits and for working with them. Limits and their names are the vendors' to set and they change; each entry names its source, and the guides link here.
+
+*Checked against Anthropic's and OpenAI's documentation on 1 December 2026.*
+
+## 5-hour window
+
+The first of the two limits a subscription plan puts on an agent. Anthropic's help center says the period starts when you send your first message and the limit resets in full five hours later ([How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)). Claude Code calls it the *session limit*, which is not a conversation: see [session](#session). Not every plan has one: verified Ultra accounts have none ([Anthropic](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)), and OpenAI's pricing page says Pro plans currently have none for Codex ([OpenAI](https://learn.chatgpt.com/docs/pricing)).
+
+Lancetta draws it as the `5h` row of each agent, and on a plan with none it draws no such row rather than a dash ([the rows](/docs/the-menu#the-rows)). Guides: [Claude Code usage limit](/docs/claude-code-usage-limit), [Codex rate limit](/docs/codex-rate-limit).
+
+## 7-day window
+
+The weekly limit. Anthropic says weekly limits reset at a fixed time each week assigned to your account, whenever you start using Claude ([Anthropic](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)). OpenAI's pricing page says weekly limits may also apply to Codex ([OpenAI](https://learn.chatgpt.com/docs/pricing)). Each agent's week turns over on its own day, so it is not a calendar week.
+
+Lancetta draws it as the `7d` row, charts the week so far with last week dotted over it, and says in [Last week](/docs/the-window#last-week) how the week that ended went. Guide: [How much of my Claude plan have I used this week?](/docs/claude-plan-usage-this-week).
+
+## Reset
+
+The moment a window starts again from zero. Two other things share the word, so check which one a page means:
+
+- **A window's reset**, the time it rolls over. Every window has one, and it is the time Claude Code prints after *resets* in a limit message ([error reference](https://code.claude.com/docs/en/errors#youve-hit-your-session-limit)).
+- **A free reset**, a credit that refreshes windows early. OpenAI describes one-time and banked Codex resets that refresh the five-hour and weekly windows ([Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)).
+
+Lancetta writes a window's reset next to its bar, as `↻ 3h29m`, and writes durations the same way everywhere ([how a length of time is written](/docs/the-menu#how-a-length-of-time-is-written)). A free reset gets its own row and a **Use…** button that asks first ([a free reset](/docs/the-menu#a-free-reset)). Only Codex's account grants them.
+
+## Pace
+
+Lancetta's word, not a vendor's: how fast a window has been filling lately, and where that would leave it. The [pace line](/docs/the-menu#the-pace-line) uses your rate over about the last hour and says *at this rate you run out in 2h00m* only when that would happen before the window resets. It is an extrapolation of your own readings, and it goes away when you slow down. A week is judged on its average so far instead ([the week](/docs/suggestions#the-week)). The [suggestions](/docs/suggestions#when-to-slow-down) and [alerts](/docs/alerts) are made from it.
+
+## Effort
+
+How much reasoning an agent spends on each step. Claude Code's documentation says effort levels control adaptive reasoning: lower effort is faster and cheaper for straightforward tasks, higher effort gives deeper reasoning for complex problems. The levels are `low`, `medium`, `high`, `xhigh` and `max` on current models, set with `/effort` or `/model`, and the default depends on the model ([model configuration](https://code.claude.com/docs/en/model-config#adjust-effort-level)).
+
+Lancetta reads the effort set in the agent's own settings and, when it is high, xhigh or max, offers *Lower the effort* as a step under a stop. It is the level a new session starts at, not one a running session may have changed ([what helps](/docs/suggestions#what-helps)).
+
+## Model limits
+
+A weekly limit that belongs to one model and is counted separately from the general windows. Anthropic's help center says some plans have a separate weekly limit for one model, which its plan page names as Fable for Max and Ultra ([Anthropic](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)), and Claude Code also has *Opus limit* and *Sonnet limit* messages that apply only to that model family ([error reference](https://code.claude.com/docs/en/errors#youve-hit-your-session-limit)). Spending one does not stop the agent: you carry on with another model.
+
+Lancetta draws every named meter the account reports on its own row, under the model's name, and says *the rest of Claude is unaffected* when one is spent ([how it reads each agent](/docs/how-it-reads#a-window-one-model-keeps-to-itself), [alerts](/docs/alerts)).
+
+## Session
+
+Two meanings, and the vendors' wording mixes them:
+
+- **A session limit** is the [5-hour window](#5-hour-window).
+- **A session** is one run of an agent: a conversation you can leave and resume (`claude --resume`, `codex resume`).
+
+In Lancetta, *session* means the second. The [Sessions](/docs/sessions) pane keeps every Claude Code and Codex session on one wall: **Your turn**, **Working**, **Concluded** and **Saved**.
+
+## Status line
+
+A bar at the bottom of Claude Code that runs a shell script you configure with the `statusLine` setting. The script receives JSON about the session on standard input and prints what to display. For claude.ai subscribers the JSON can carry a `rate_limits` object with the five-hour and weekly windows, each with a used percentage and a reset time, after the first API response ([Customize your status line](https://code.claude.com/docs/en/statusline)).
+
+Lancetta can sit in it: `lancetta statusline` prints each agent's windows and the suggestion that matters in one line ([command line](/docs/command-line#lancetta-statusline)). An older route also reads the numbers from a line in your own status-line script ([the other route](/docs/how-it-reads#the-other-route)).
+
+## Agent Skill
+
+A folder with a `SKILL.md` file of instructions that an agent loads when relevant. Claude Code's skills follow the open Agent Skills standard ([agentskills.io](https://agentskills.io)), and a personal one lives in `~/.claude/skills/<skill-name>/SKILL.md` ([Extend Claude with skills](https://code.claude.com/docs/en/skills)).
+
+Lancetta can install one for Claude Code and one for Codex from Settings. It tells the agent to run `lancetta usage --json` before a long or expensive task and to say the suggestion that matters in one sentence ([the Agent Skill](/docs/command-line#the-agent-skill)).
+
+## Sources
+
+All checked on 1 December 2026: [How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work), [Claude Code with a Pro, Max or Ultra plan](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan), [Claude Code error reference](https://code.claude.com/docs/en/errors#youve-hit-your-session-limit), [model configuration](https://code.claude.com/docs/en/model-config#adjust-effort-level), [status line](https://code.claude.com/docs/en/statusline), [skills](https://code.claude.com/docs/en/skills), [OpenAI pricing](https://learn.chatgpt.com/docs/pricing), [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan).

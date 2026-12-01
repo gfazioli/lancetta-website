@@ -19,6 +19,11 @@ import {
   IconTerminal2,
   IconTools,
   IconNote,
+  IconClockPause,
+  IconHourglassHigh,
+  IconCalendarStats,
+  IconCpu,
+  IconBooks,
 } from '@tabler/icons-react';
 
 // Sidebar entry with a leading icon. The icon inherits `currentColor`, so it
@@ -56,6 +61,12 @@ export default {
   '---how-it-works': { type: 'separator', title: 'How it works' },
   'how-it-reads': nav(IconEye, 'How it reads each agent', 'blue'),
   memory: nav(IconTrash, 'Processes left behind', 'indigo'),
+  '---guides': { type: 'separator', title: 'Guides' },
+  'claude-code-usage-limit': nav(IconClockPause, 'Claude Code limit reached', 'orange'),
+  'codex-rate-limit': nav(IconHourglassHigh, 'Codex rate limit', 'teal'),
+  'claude-plan-usage-this-week': nav(IconCalendarStats, 'Claude plan this week', 'violet'),
+  'claude-code-slow-memory': nav(IconCpu, 'Slow or heavy Claude Code', 'red'),
+  glossary: nav(IconBooks, 'Glossary', 'blue'),
   '---reference': { type: 'separator', title: 'Reference' },
   settings: nav(IconSettings, 'Settings'),
   'command-line': nav(IconTerminal2, 'Command line'),

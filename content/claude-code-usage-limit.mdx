@@ -1,0 +1,70 @@
+---
+title: "Claude Code usage limit reached: when does it come back?"
+description: "What Claude Code's “session limit” and “weekly limit” messages mean, when the limit resets, what to do meanwhile, and where Lancetta shows it."
+---
+
+# Claude Code says I hit my usage limit: when does it come back?
+
+It comes back at the reset time printed in the message. Which reset that is depends on which limit you hit, and the two are different clocks.
+
+*Checked against Anthropic's documentation on 1 December 2026. Limits and wording are Anthropic's to set and they change: the pages in [Sources](#sources) are the authority, and this one is not.*
+
+## What the message says
+
+Claude Code on a subscription plan shows one of these, each with a time:
+
+```text
+You've hit your session limit · resets 3:45pm
+You've hit your weekly limit · resets Mon 12:00am
+You've hit your Opus limit · resets 3:45pm
+You've hit your Sonnet limit · resets 3:45pm
+```
+
+Claude Code blocks further requests until the time in the message. Anthropic's [error reference](https://code.claude.com/docs/en/errors#youve-hit-your-session-limit) says what each one means:
+
+- **Session and weekly limits are shared across all models.** Switching models with `/model` does not restore access.
+- **An Opus or Sonnet limit applies only to that model family.** Switching to a model outside the family keeps you working. Each model has its own prompt cache, so the next request reads the whole conversation again.
+- **Both allowances count at the same time.** A single burst of heavy activity can exhaust the weekly allowance before the session window resets.
+
+## Which clock is it
+
+Anthropic's help center describes the two ([How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)):
+
+- **The five-hour session limit.** The period starts when you send your first message, and the limit resets in full five hours later.
+- **The weekly limit.** It resets at a fixed time each week that is assigned to your account. That day and time stay the same whenever you start using Claude or your subscription begins.
+
+The limits are shared across Claude and Claude Code. The help center's page on [Claude Code with a Pro, Max or Ultra plan](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan) adds that Ultra plans have a weekly limit and that verified Ultra accounts do not have a five-hour session limit, and that Max and Ultra plans also have a separate weekly limit for one model, which it names as Fable. Plans differ, so the message names the limit and the time that apply to you: trust it over any table. The terms are defined in the [glossary](/docs/glossary).
+
+## What you can do meanwhile
+
+From Anthropic's error reference and Claude Code documentation:
+
+- **Wait for the reset time in the message.** In an interactive session signed in with a claude.ai subscription, Claude Code can wait in the open session and continue the interrupted task by itself after the reset ([wait for a usage limit to reset](https://code.claude.com/docs/en/interactive-mode#wait-for-a-usage-limit-to-reset), Claude Code 2.1.234 or later). While it waits, the bottom of the session shows when the limit resets and when Claude will continue.
+- **Run `/usage`** to see your plan limits and when they reset.
+- **Run `/usage-credits`** to buy additional usage on Pro, Max and Ultra, or to request it from your admin on Team and Enterprise.
+- **For an Opus or Sonnet limit**, switch to a model outside that family with `/model`.
+
+Claude Code can also warn before the limit, with a message such as *You've used 85% of your session limit · resets 3:45pm*.
+
+## Where Lancetta says it, without asking
+
+Lancetta is a menu-bar app that reads each agent's quota and tells you when and how to use the agent. It is not affiliated with Anthropic. Its reading of Claude's limits costs no tokens: once you have [connected Claude Code](/docs/getting-started#claude-code), it asks your Claude account how much is left, the question `/usage` asks, and no model is involved ([how it reads each agent](/docs/how-it-reads)).
+
+- **Before the wall.** The [pace line](/docs/the-menu#the-pace-line) and the [suggestions](/docs/suggestions#when-to-slow-down) say when you will stop at your recent rate: *At this pace Claude stops in 51m, then waits 1h18m for its reset.* They speak only when the readings support it, and an [alert](/docs/alerts) arrives as a banner when the stop is within the hour.
+- **After it.** The [panel](/docs/the-menu#the-rows), the [notch](/docs/the-notch#expanded) and the [window](/docs/the-window#limits) show each window's percentage and the time it resets. A suggestion says *Claude has stopped until 16:40, in 2h10m*, using the window that keeps it stopped longest. When the account gives no time, it says so rather than borrowing the other window's.
+- **When it is back.** *Ready again* arrives as a notification when the window resets, since that is the moment you were not watching for.
+- **A limit of one model.** When your account reports a weekly limit for one model, Lancetta draws it on its own row, and when it is spent says that the rest of Claude is unaffected. See [model limits](/docs/glossary#model-limits).
+- **What to do instead.** The steps under a stop come from what Lancetta can see: how many sessions of that agent are working at once, the effort the agent is set to, and whether Codex has room to take the next tasks.
+
+Lancetta cannot restore a limit, and it does not deal in usage credits or money.
+
+## Sources
+
+All checked on 1 December 2026.
+
+- [Error reference: You've hit your session limit](https://code.claude.com/docs/en/errors#youve-hit-your-session-limit), Claude Code documentation: the four messages, what is shared across models, what to do.
+- [Wait for a usage limit to reset](https://code.claude.com/docs/en/interactive-mode#wait-for-a-usage-limit-to-reset), Claude Code documentation: the automatic wait and its version.
+- [How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work), Claude Help Center: the five-hour period and the weekly reset.
+- [Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan), Claude Help Center: which plans have which limits.
+
+Related: [Codex rate limit reached](/docs/codex-rate-limit), [How much of my Claude plan have I used this week?](/docs/claude-plan-usage-this-week), [Troubleshooting](/docs/troubleshooting).

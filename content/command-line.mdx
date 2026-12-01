@@ -124,13 +124,13 @@ Three rules hold everywhere in it:
 
 ## lancetta statusline
 
-One line: each agent's two windows, then the suggestion that matters.
+One line: each agent's two windows, when the fuller one resets, then the suggestion that matters.
 
 ```text
-Claude 5h 82% · 7d 40% | Codex 5h 12% · 7d 20% | ⚠ At this pace Claude stops in 51m, then waits 1h18m for its reset.
+Claude 5h 82% ↻1h18m · 7d 40% | Codex 5h 12% · 7d 20% ↻4d06h | ⚠ At this pace Claude stops in 51m, then waits 1h18m for its reset.
 ```
 
-- **Each agent**, in the order Lancetta draws them, with both windows as **used**, whatever the app is set to show; a plan with no five-hour window prints only its week (`Claude 7d 40%`). A ⛔ follows an agent whose account refused. An agent with no reading shows its problem's code instead (`Claude CLAUDE-9`), or `—` before its first answer.
+- **Each agent**, in the order Lancetta draws them, with both windows as **used**, whatever the app is set to show; a plan with no five-hour window prints only its week (`Claude 7d 40%`). **↻** and a countdown follow the window nearest to full, the one that decides whether to wait (the later one when both are full); none when nothing is used, when the reset is not known, or once it has passed. A ⛔ follows an agent whose account refused. An agent with no reading shows its problem's code instead (`Claude CLAUDE-9`), or `—` before its first answer.
 - **`(seen 2h05m ago)`** follows a reading more than 15 minutes old. The document is rewritten after every poll, so a fresh document can carry an old reading, such as a status-line file nothing has written since: an old reading is never shown as current.
 - **Then the suggestion the notch would show**, or, when there is none, one about room to spend: marked ↗ for room and ⚠ for the rest. A suggestion about an agent whose reading is more than 15 minutes old is left out.
 - **`as of 20m ago`** ends the line when the document itself is more than 15 minutes old: the app has quit, or is not polling.
@@ -223,7 +223,7 @@ One sentence: the suggestion that matters for the task at hand, such as "At this
 ## Shortcuts
 
 - `lancetta advice` prints the most urgent suggestion as plain text, or nothing.
-- `lancetta statusline` prints one line: each agent's windows, then the suggestion.
+- `lancetta statusline` prints one line: each agent's windows and when the fullest one resets, then the suggestion.
 - `lancetta usage --json` exits 0 when it printed, 1 when there is no document yet (Lancetta is not running), and 74 when the document cannot be read.
 ```
 

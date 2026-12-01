@@ -1,0 +1,41 @@
+---
+title: "Codex rate limit reached: what it means and what to do"
+description: "What a Codex usage limit means, where to see your allowance and reset time, what you can do when it is spent, and where Lancetta shows it without asking."
+---
+
+# Codex rate limit reached
+
+A Codex limit is a share of your plan's usage allowance that has run out. OpenAI's pages say where to read how much you have left and when it resets, and Lancetta shows the same figures without you asking.
+
+*Checked against OpenAI's pages on 1 December 2026. Allowances, plans and wording are OpenAI's to set and they change: the pages in [Sources](#sources) are the authority, and this one is not.*
+
+## What OpenAI says
+
+- **Where to look.** Your current limits are in the usage dashboard, and in an active Codex CLI session `/status` shows them too ([Pricing](https://learn.chatgpt.com/docs/pricing)). You can check your remaining allowance and reset times in Settings → Usage ([Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)).
+- **Windows.** The pricing page gives its estimates per five-hour period for Plus and Standard Business, says weekly limits may also apply, and says Pro plans currently have no five-hour limit. It also says the estimates are not fixed message limits, so the dashboard, not a table, is the answer for your account. The terms are defined in the [glossary](/docs/glossary).
+- **Shared allowance.** Local messages and cloud chats share your plan's usage allowance. On plans with a shared pool, Codex, ChatGPT Work and some other products use one allowance and credit pool.
+- **Reaching it mid-task.** If you reach a limit during an active turn, Codex can continue working on that turn, subject to fair-use limits. After it, check the Codex usage page or the limit banner for the options your plan has.
+- **Credits.** Plus and Pro users who reach their limit can buy additional credits to continue working without changing plan; Business, Edu and Enterprise plans with flexible pricing can buy workspace credits.
+- **Resets.** OpenAI may occasionally give eligible users a one-time reset of Codex usage limits, and for some promotions a successful referral can add a banked Codex reset that refreshes your five-hour and weekly windows and changes your weekly reset date. OpenAI Support does not reset usage limits.
+
+## Where Lancetta says it, without asking
+
+Lancetta is a menu-bar app that reads each agent's quota and tells you when and how to use the agent. It is not affiliated with OpenAI. Codex answers an account question over its own local interface, so the reading costs no tokens and is as current as the last poll: the card is marked live ([how it reads each agent](/docs/how-it-reads)). There is nothing to connect: see [Getting Started](/docs/getting-started#codex).
+
+- **Both windows, with their resets.** The [panel](/docs/the-menu#the-rows), the [window's Limits pane](/docs/the-window#limits) and the [notch](/docs/the-notch#expanded) show the five-hour and weekly windows with the percentage and the time to each reset. A plan with no five-hour window shows only the week.
+- **Which bucket refused.** When the account refuses a request, Lancetta shows the window that refused rather than an average across buckets, and a banner says so: *Codex is refusing requests. The premium bucket is spent. Back in 1h39m.* See [alerts](/docs/alerts).
+- **Before it happens.** The [pace line](/docs/the-menu#the-pace-line) and the [suggestions](/docs/suggestions#when-to-slow-down) say when you would stop at your recent rate, and *Codex has room* says when a window is about to reset mostly unused.
+- **A free reset, when the account holds one.** The card shows *1 free reset · until 29 Oct* with **Use…**. It asks first, and puts side by side when each window would come back on its own and when the credit lapses. It spends nothing by itself ([a free reset](/docs/the-menu#a-free-reset)). A banner says when Codex grants you one.
+- **When it is back.** *Ready again* arrives when the window resets.
+- **What to do instead.** A stopped agent's suggestion offers the free reset if you hold one, and moving the next tasks to Claude Code when it has room in both windows.
+
+If Lancetta cannot read Codex, the card says why in one sentence and [Troubleshooting](/docs/troubleshooting) lists every code. Lancetta cannot raise a limit or buy credits.
+
+## Sources
+
+All checked on 1 December 2026.
+
+- [Pricing](https://learn.chatgpt.com/docs/pricing) (OpenAI; the older address developers.openai.com/codex/pricing redirects here): the five-hour estimates, weekly limits, the usage dashboard, `/status`, shared allowance, finishing a turn, credits.
+- [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan), OpenAI Help Center: Settings → Usage, reaching a limit, banked and one-time resets, support.
+
+Related: [Claude Code says I hit my usage limit](/docs/claude-code-usage-limit), [How much of my Claude plan have I used this week?](/docs/claude-plan-usage-this-week), [Troubleshooting](/docs/troubleshooting).
