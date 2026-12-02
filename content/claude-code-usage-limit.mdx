@@ -53,10 +53,11 @@ Lancetta is a menu-bar app that reads each agent's quota and tells you when and 
 - **Before the wall.** The [pace line](/docs/the-menu#the-pace-line) and the [suggestions](/docs/suggestions#when-to-slow-down) say when you will stop at your recent rate: *At this pace Claude stops in 51m, then waits 1h18m for its reset.* They speak only when the readings support it, and an [alert](/docs/alerts) arrives as a banner when the stop is within the hour.
 - **After it.** The [panel](/docs/the-menu#the-rows), the [notch](/docs/the-notch#expanded) and the [window](/docs/the-window#limits) show each window's percentage and the time it resets. A suggestion says *Claude has stopped until 16:40, in 2h10m*, using the window that keeps it stopped longest. When the account gives no time, it says so rather than borrowing the other window's.
 - **When it is back.** *Ready again* arrives as a notification when the window resets, since that is the moment you were not watching for.
+- **On usage credits.** When your account pays on with usage credits after a window is spent, Lancetta says Claude *is working on usage credits* instead of that it has stopped, shows what has been spent against your cap, and stops only at the cap. See [usage credits](/docs/the-menu#usage-credits).
 - **A limit of one model.** When your account reports a weekly limit for one model, Lancetta draws it on its own row, and when it is spent says that the rest of Claude is unaffected. See [model limits](/docs/glossary#model-limits).
 - **What to do instead.** The steps under a stop come from what Lancetta can see: how many sessions of that agent are working at once, the effort the agent is set to, and whether Codex has room to take the next tasks.
 
-Lancetta cannot restore a limit, and it does not deal in usage credits or money.
+Lancetta cannot restore a limit, and it never buys or tops up usage credits: it shows what your account reports about them.
 
 ## Sources
 

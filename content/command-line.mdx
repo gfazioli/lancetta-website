@@ -106,9 +106,10 @@ The app rewrites the document after every read, once a refresh interval (45 seco
 | `blocked`, `blockedBucket` | Whether the account refused, and the bucket that did when it has a name worth saying. Read this before the percentages: a refused account can still show a comfortable one. |
 | `models` | Windows the account reports for one model each: `id`, `label`, `group`, `usedPercent`, `resetsAt`. Empty when none are reported, which is always the case on the status-line route. |
 | `resetCreditsAvailable` | Codex's free resets; `null` for an agent that has none. |
+| `usageCredits` | Claude's [usage credits](/docs/the-menu#usage-credits), or `null` when the account reports none, as always on the status-line route: `used` and `limit` in the account's currency (`9.54`, not cents; `limit` is `null` with no cap), `currency`, `paying` (`true` while they pay for the work because a window is spent), `available` (switched on and under the cap) and `capReached`. A window at 100% with `paying` true has not stopped the agent. |
 | `problem` | Why there is no reading, as the entry in [Troubleshooting](/docs/troubleshooting): `code`, `title`, `message`, `detail`, and `state` — `true` for a state that clears by itself or waits for a click, `false` for a fault. `title` and `message` are in English whatever language Lancetta speaks; a script matches on `code`. |
 | `advice` | What Lancetta suggests now, the most urgent first: the [suggestions](/docs/suggestions) the panel opens on, in English whatever language Lancetta speaks. Empty when there is nothing to suggest. It is written with the readings, so it is only as current as they are: `statusline` and `advice` leave out a suggestion about an agent whose reading is more than 15 minutes old. |
-| `kind` | `stop` (it will stop at this pace), `spent` (it has stopped), `week` (the week runs out early), `room` (room to spend), `lapse` (a free reset about to lapse), `maintenance` or `orphans`. |
+| `kind` | `stop` (it will stop at this pace), `spent` (it has stopped), `credits` (a window is spent and usage credits pay for the work), `week` (the week runs out early), `room` (room to spend), `lapse` (a free reset about to lapse), `maintenance` or `orphans`. |
 | `tone` | `warning`, `caution`, `encourage` or `info`: red, amber, green and blue in the app, and the order it sorts by. |
 | `agent` | The agent it is about, or `null` for one about the Mac (`maintenance`, `orphans`). |
 | `title`, `steps`, `basis` | The words, for a person: what is happening, what to do (one step each, the most useful first), and what it rests on. They may be reworded in any version: a script matches on `kind`, `tone` and `agent`. |
@@ -197,7 +198,7 @@ This is the skill as Lancetta installs it:
 name: lancetta
 description: Check how much Claude Code and Codex quota is left, and what Lancetta suggests, before a long or expensive task, through the `lancetta` command. Use before a big refactor, a long review or many subagents, and when the user asks how much quota is left, when a window resets, or which agent to use.
 ---
-<!-- Installed by Lancetta (lancetta.app), skill v2. Settings › General › Command line updates or removes it. -->
+<!-- Installed by Lancetta (lancetta.app), skill v3. Settings › General › Command line updates or removes it. -->
 
 # Lancetta: quota and advice on this Mac
 
@@ -212,9 +213,9 @@ Lancetta is a menu-bar app on this Mac. It reads Claude Code's and Codex's quota
 ## How to read it
 
 1. `agents[].reading.blocked` first: `true` means that agent's account refuses turns now, whatever the percentages say.
-2. `usedPercent` is what is used, 0 to 100, for the 5-hour window (`fiveHour`) and the week (`sevenDay`). `null` is unknown, never 0. `resetsAt` is in epoch seconds. `absent: true` means the plan has no such window (Claude's Ultra plan has no 5-hour limit): only the week can stop that agent.
+2. `usedPercent` is what is used, 0 to 100, for the 5-hour window (`fiveHour`) and the week (`sevenDay`). `null` is unknown, never 0. `resetsAt` is in epoch seconds. `absent: true` means the plan has no such window (Claude's Ultra plan has no 5-hour limit): only the week can stop that agent. A window at 100% stops the agent unless `usageCredits.paying` is `true`: then the account pays for the work with usage credits and it goes on, at a cost, until `usageCredits.capReached`.
 3. `observedAt` (each reading) and `writtenAt` (the document): older than about 15 minutes means Lancetta is not running or not polling. Say so, and do not present the numbers as current.
-4. `advice[]` holds Lancetta's suggestions, the most urgent first. Match on `kind` (stop, week, room, spent, lapse, maintenance, orphans), `tone` (warning, caution, encourage, info) and `agent`. The `title`, `steps` and `basis` are for people.
+4. `advice[]` holds Lancetta's suggestions, the most urgent first. Match on `kind` (stop, week, room, spent, credits, lapse, maintenance, orphans), `tone` (warning, caution, encourage, info) and `agent`. The `title`, `steps` and `basis` are for people.
 
 ## What to say
 
