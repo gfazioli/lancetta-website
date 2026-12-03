@@ -46,6 +46,25 @@ export const richAnswers: Partial<Record<string, ReactNode>> = {
       .
     </>
   ),
+  raycast: (
+    <>
+      Yes, and it is free: Lancetta is in{' '}
+      <Anchor href="https://www.raycast.com/Undolog/lancetta" size="sm">
+        the Raycast Store
+      </Anchor>
+      . Four commands, without leaving the keyboard: Show Quota (the suggestions, each window with
+      its reset, and Lancetta’s chart of a window), Agent Sessions (what is working and what waits
+      on you, opened in your terminal), Token Usage (Claude Code’s tokens per day and per project)
+      and Codex Processes. In Raycast AI, @lancetta answers from the same readings. It is{' '}
+      <Anchor href="/docs/raycast" size="sm">
+        a companion to the app
+      </Anchor>
+      , not a replacement: it shows what Lancetta reads on your Mac and never asks Claude or Codex
+      itself, so it needs the app installed, and running for the quota and the sessions to stay
+      current. Codex Processes alone works without it, and reclaiming what those processes hold is
+      still done in the app.
+    </>
+  ),
 };
 
 export const faqItems: { value: string; question: string; answer: ReactNode }[] = faqEntries.map(

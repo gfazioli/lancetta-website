@@ -230,7 +230,7 @@ One sentence: the suggestion that matters for the task at hand, such as "At this
 
 ## Lancetta's records: history, sessions and tokens
 
-Three more commands print what Lancetta keeps in its own records, worked out when you ask by the app's own rules, so a script, an agent or the Raycast extension never has to read the app's private files or copy its rules. Each document has its own `schema`, under the same promise as `usage --json`; times are epoch seconds, an unknown is `null`, and every key is written. None of them reads an agent or the keychain, and none needs the app running, though the quota series grows, and the session wall changes, only while it is: compare `usage --json`'s `writtenAt` to tell.
+Three more commands print what Lancetta keeps in its own records, worked out when you ask by the app's own rules, so a script, an agent or [the Raycast extension](/docs/raycast) never has to read the app's private files or copy its rules. Each document has its own `schema`, under the same promise as `usage --json`; times are epoch seconds, an unknown is `null`, and every key is written. None of them reads an agent or the keychain, and none needs the app running, though the quota series grows, and the session wall changes, only while it is: compare `usage --json`'s `writtenAt` to tell.
 
 **`lancetta history --json`** prints, for each agent `usage --json` lists, the readings Lancetta recorded in its current windows, and in the window before each one, on one line:
 
