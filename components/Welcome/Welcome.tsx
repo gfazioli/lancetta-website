@@ -11,6 +11,7 @@ import {
   IconCalendarWeek,
   IconChartPie,
   IconChecklist,
+  IconCommand,
   IconCreditCardOff,
   IconDeviceLaptop,
   IconGauge,
@@ -46,6 +47,7 @@ import { FAQ } from '../FAQ/FAQ';
 import { Reveal } from '../Motion/Reveal';
 import { HeroStage } from '../HeroStage/HeroStage';
 import { ProblemSection } from '../ProblemSection/ProblemSection';
+import { RaycastSection } from '../RaycastSection/RaycastSection';
 import {
   fallbackReleaseCadence,
   type ReleaseCadence as Cadence,
@@ -187,6 +189,13 @@ const features: Feature[] = [
     description: 'Widgets that say what the panel says, and when.',
     color: 'cyan',
     href: '/docs/widgets',
+  },
+  {
+    icon: IconCommand,
+    title: 'In Raycast, too',
+    description: 'A free extension: the advice, from the keyboard.',
+    color: 'violet',
+    href: '/docs/raycast',
   },
   {
     icon: IconChartPie,
@@ -470,6 +479,9 @@ export function Welcome({ cadence = fallbackReleaseCadence() }: { cadence?: Cade
       {/* Built for macOS */}
       <SectionRule />
       <BuiltForMacSection />
+
+      <SectionRule />
+      <RaycastSection />
 
       {/* What’s next */}
       <SectionRule />

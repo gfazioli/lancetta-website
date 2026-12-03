@@ -12,6 +12,11 @@ export const highlights = [
     href: '/docs/how-it-reads',
   },
   {
+    key: 'raycast',
+    title: 'Raycast extension',
+    href: '/docs/raycast',
+  },
+  {
     key: 'sponsor',
     title: 'Sponsor',
     href: 'https://github.com/sponsors/gfazioli?o=esb',

@@ -22,6 +22,7 @@ import {
   IconClockPause,
   IconHourglassHigh,
   IconCalendarStats,
+  IconCommand,
   IconCpu,
   IconBooks,
 } from '@tabler/icons-react';
@@ -58,6 +59,7 @@ export default {
   maintenance: nav(IconTools, 'Maintenance', 'lime'),
   sessions: nav(IconNote, 'Sessions', 'grape'),
   alerts: nav(IconBellRinging, 'Alerts', 'pink'),
+  raycast: nav(IconCommand, 'Raycast extension', 'violet'),
   '---how-it-works': { type: 'separator', title: 'How it works' },
   'how-it-reads': nav(IconEye, 'How it reads each agent', 'blue'),
   memory: nav(IconTrash, 'Processes left behind', 'indigo'),

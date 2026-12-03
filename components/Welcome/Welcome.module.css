@@ -345,3 +345,390 @@
       transparent 70%
     );
 }
+
+/*
+ * The Raycast extension (components/RaycastSection), styled here because a new
+ * component on the home page brings no module of its own.
+ *
+ * The stage is one card on the page's white and hairline, as the Discord card
+ * and the roadmap cards are, lit once from its corners: the icon's cyan and
+ * violet, and in the corner the windows sit in, Raycast's own red. It is the
+ * one place the page spends a colour that is not Lancetta's, as the Discord
+ * card spends blurple, and only as light: no text, icon or control is red.
+ * Painted once; no layer here moves at rest.
+ */
+.raycastStage {
+  --raycast-red: #ff6363;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, rem(440px)) minmax(0, 1fr);
+  align-items: center;
+  column-gap: rem(40px);
+  padding: rem(36px) 0 0 rem(36px);
+  border: 1px solid var(--lan-line);
+  border-radius: rem(24px);
+  background:
+    radial-gradient(
+      70% 90% at 100% 0%,
+      color-mix(in srgb, var(--raycast-red) 14%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      52% 70% at 66% 58%,
+      color-mix(in srgb, var(--lan-violet) 16%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      55% 80% at 0% 100%,
+      color-mix(in srgb, var(--lan-cyan) 12%, transparent),
+      transparent 66%
+    ),
+    var(--lan-surface);
+}
+
+/* The hero's dot grid, under the windows only, faded out toward the list. */
+.raycastStage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgb(20 27 51 / 14%) 1px, transparent 1.3px);
+  background-size: rem(22px) rem(22px);
+  mask-image: radial-gradient(75% 95% at 78% 40%, #000 20%, transparent 78%);
+  pointer-events: none;
+}
+
+/* The launcher: the extension's own commands, as a Raycast list. */
+.raycastList {
+  margin: 0 0 rem(36px);
+  padding: 0 0 rem(8px);
+  border: 1px solid var(--lan-line-strong);
+  border-radius: rem(16px);
+  background: var(--lan-surface);
+  box-shadow:
+    0 1px 2px rgb(20 27 51 / 4%),
+    0 22px 44px -26px rgb(20 27 51 / 34%);
+}
+
+.raycastSearch {
+  display: flex;
+  align-items: center;
+  gap: rem(10px);
+  padding: rem(13px) rem(16px);
+  border-bottom: 1px solid var(--lan-line);
+  color: var(--lan-ink);
+  font-size: rem(17px);
+  line-height: 1.3;
+}
+
+.raycastSearch img {
+  display: block;
+  border-radius: rem(5px);
+}
+
+/* A static caret: it does not blink. */
+.raycastCaret {
+  width: 1.5px;
+  height: rem(20px);
+  margin-left: rem(-8px);
+  background: var(--lan-accent);
+}
+
+.raycastSearchHint {
+  margin-left: auto;
+  color: var(--mantine-color-gray-6);
+  font-size: rem(13px);
+}
+
+.raycastGroup {
+  margin: 0;
+  padding: rem(10px) rem(16px) rem(4px);
+  color: var(--mantine-color-gray-7);
+  font-size: rem(12px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.raycastRows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.raycastRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: rem(12px);
+  margin: 0 rem(8px);
+  padding: rem(9px) rem(8px);
+  border-radius: rem(10px);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.raycastRowIcon {
+  border: 1px solid color-mix(in srgb, var(--row-color) 26%, transparent);
+}
+
+.raycastRowTitle {
+  display: block;
+  font-size: rem(15px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.raycastRowBody {
+  display: block;
+  margin-top: 1px;
+  color: var(--mantine-color-gray-7);
+  font-size: rem(14px);
+  line-height: 1.45;
+}
+
+/* A key as Raycast's action bar draws one. */
+.raycastKey {
+  display: inline-block;
+  min-width: rem(18px);
+  padding: 0 rem(4px);
+  border: 1px solid var(--lan-line-strong);
+  border-bottom-width: 2px;
+  border-radius: rem(4px);
+  background: var(--mantine-color-gray-0);
+  color: var(--mantine-color-gray-8);
+  font-family: inherit;
+  font-size: rem(11px);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  vertical-align: 1px;
+}
+
+.raycastRowGo {
+  color: var(--mantine-color-gray-6);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+/* The selection: the first row at rest, as Raycast opens on one; then
+   whichever row the pointer or the keyboard is on. */
+.raycastRow[data-selected],
+.raycastRow:hover,
+.raycastRow:focus-visible {
+  background: color-mix(in srgb, var(--lan-accent) 8%, transparent);
+}
+
+.raycastRow[data-selected] .raycastRowGo,
+.raycastRow:hover .raycastRowGo,
+.raycastRow:focus-visible .raycastRowGo {
+  opacity: 1;
+}
+
+.raycastList:hover .raycastRow[data-selected]:not(:hover),
+.raycastList:focus-within .raycastRow[data-selected]:not(:focus-visible) {
+  background: none;
+}
+
+.raycastList:hover .raycastRow[data-selected]:not(:hover) .raycastRowGo,
+.raycastList:focus-within .raycastRow[data-selected]:not(:focus-visible) .raycastRowGo {
+  opacity: 0;
+}
+
+.raycastRow:focus-visible {
+  outline: 2px solid var(--lan-accent);
+  outline-offset: -2px;
+}
+
+/* The windows: a box with the composition's own ratio, so nothing moves when
+   a picture arrives. The back one bleeds past the stage and is clipped by it. */
+.raycastShots {
+  position: relative;
+  align-self: center;
+  aspect-ratio: 590 / 470;
+  margin-bottom: rem(36px);
+}
+
+.raycastShot {
+  position: absolute;
+  display: block;
+  height: auto;
+  filter: drop-shadow(0 22px 38px rgb(20 27 51 / 24%)) drop-shadow(0 3px 8px rgb(20 27 51 / 12%));
+  transition: transform 460ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.raycastShot[data-layer='back'] {
+  top: 0;
+  right: -5%;
+  width: 84%;
+}
+
+.raycastShot[data-layer='front'] {
+  bottom: 0;
+  left: 0;
+  width: 92%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .raycastShots:hover .raycastShot[data-layer='back'] {
+    transform: translate3d(-10px, -8px, 0);
+  }
+
+  .raycastShots:hover .raycastShot[data-layer='front'] {
+    transform: translate3d(6px, 5px, 0);
+  }
+}
+
+/* The foot: the one action, and what it needs. */
+.raycastFoot {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'install needs aside';
+  align-items: center;
+  gap: rem(12px) rem(28px);
+  margin-left: rem(-36px);
+  padding: rem(20px) rem(36px);
+  border-top: 1px solid var(--lan-line);
+  background: rgb(255 255 255 / 72%);
+}
+
+.raycastInstall {
+  grid-area: install;
+}
+
+.raycastNeeds {
+  grid-area: needs;
+  margin: 0;
+  max-width: rem(560px);
+  color: var(--mantine-color-gray-7);
+  font-size: rem(14px);
+  line-height: 1.55;
+}
+
+.raycastNeeds strong {
+  color: var(--lan-ink);
+  font-weight: 700;
+}
+
+.raycastNeeds a,
+.raycastAside a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.raycastAside {
+  grid-area: aside;
+  margin: 0;
+  color: var(--mantine-color-gray-7);
+  font-size: rem(13px);
+  line-height: 1.5;
+  text-align: right;
+}
+
+.raycastAffiliate {
+  display: inline-block;
+  margin-top: rem(4px);
+  padding: rem(1px) rem(7px);
+  border: 1px solid var(--lan-line-strong);
+  border-radius: rem(4px);
+  color: var(--mantine-color-gray-7);
+  font-size: rem(10px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* One column, where the hero's frames change shape too. */
+@media (max-width: $mantine-breakpoint-md) {
+  .raycastStage {
+    grid-template-columns: minmax(0, 1fr);
+    padding: rem(24px) rem(24px) 0;
+  }
+
+  .raycastList {
+    margin-bottom: rem(28px);
+  }
+
+  /* The two windows side by side, each whole: a cascade this wide would be a screen tall. */
+  .raycastShots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(16px);
+    aspect-ratio: auto;
+    margin-bottom: rem(28px);
+  }
+
+  .raycastShot[data-layer] {
+    position: static;
+    order: 1;
+    width: 100%;
+  }
+
+  .raycastShot[data-layer='front'] {
+    order: 0;
+  }
+
+  .raycastShots:hover .raycastShot[data-layer] {
+    transform: none;
+  }
+
+  .raycastFoot {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'install needs'
+      'aside needs';
+    align-items: start;
+    margin-inline: rem(-24px);
+    padding: rem(20px) rem(24px);
+  }
+
+  .raycastAside {
+    text-align: center;
+  }
+}
+
+/* A phone: one window, whole. */
+@media (max-width: $mantine-breakpoint-sm) {
+  .raycastStage {
+    padding: rem(12px) rem(12px) 0;
+    border-radius: rem(20px);
+  }
+
+  .raycastList {
+    margin-bottom: rem(20px);
+  }
+
+  .raycastSearchHint,
+  .raycastRowGo {
+    display: none;
+  }
+
+  .raycastRow {
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-inline: rem(4px);
+  }
+
+  .raycastShots {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: rem(20px);
+  }
+
+  .raycastShot[data-layer='back'] {
+    display: none;
+  }
+
+  .raycastFoot {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'install' 'needs' 'aside';
+    justify-items: center;
+    gap: rem(14px);
+    margin-inline: rem(-12px);
+    padding: rem(20px) rem(16px);
+    text-align: center;
+  }
+}

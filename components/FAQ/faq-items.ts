@@ -103,6 +103,12 @@ export const faqEntries: FaqEntry[] = [
       'Yes, once you install the lancetta command and its Agent Skill, from Settings › General › Command line. The skill has Claude Code and Codex check how much room is left and what Lancetta suggests before a long or expensive task, and say the suggestion that matters in one sentence. In a terminal, lancetta statusline prints each agent’s windows and Lancetta’s first suggestion on one line, for your prompt, and lancetta advice prints the most urgent suggestion, or nothing. Each reads what Lancetta already keeps on your Mac: no model is asked, and no quota is spent.',
   },
   {
+    value: 'raycast',
+    question: 'Is there a Raycast extension?',
+    answer:
+      'Yes, and it is free: Lancetta is in the Raycast Store. Four commands, without leaving the keyboard: Show Quota (the suggestions, each window with its reset, and Lancetta’s chart of a window), Agent Sessions (what is working and what waits on you, opened in your terminal), Token Usage (Claude Code’s tokens per day and per project) and Codex Processes. In Raycast AI, @lancetta answers from the same readings. It is a companion to the app, not a replacement: it shows what Lancetta reads on your Mac and never asks Claude or Codex itself, so it needs the app installed, and running for the quota and the sessions to stay current. Codex Processes alone works without it, and reclaiming what those processes hold is still done in the app.',
+  },
+  {
     value: 'memory',
     question: 'What about the processes the agents leave behind?',
     answer:

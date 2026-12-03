@@ -1,0 +1,79 @@
+---
+title: "Lancetta for Raycast: suggestions, quota and sessions"
+description: "The free Raycast extension for Lancetta: Show Quota, Agent Sessions, Token Usage, Codex Processes and @lancetta in Raycast AI. It needs the Lancetta app."
+---
+
+# Lancetta for Raycast
+
+Lancetta's suggestions, the windows they rest on and the sessions waiting on you, without leaving the keyboard. The extension is free, in the [Raycast Store](https://www.raycast.com/Undolog/lancetta), and it is a companion to the app, not a replacement: it shows in Raycast what Lancetta reads on your Mac.
+
+![Lancetta's Show Quota command in Raycast: its suggestions first, the urgent one selected, then Claude's windows and a model's own week, each with what is used and the time to its reset, and Codex, refused by the account, with a free reset to use](/screenshot-raycast-show-quota.png)
+
+## Installing it
+
+1. [Download Lancetta](/download) and connect your agents: [Getting Started](/docs/getting-started).
+2. Install the extension from the [Raycast Store](https://www.raycast.com/Undolog/lancetta).
+3. In Raycast, run **Show Quota**.
+
+The extension needs a recent Lancetta: if you installed the app a while ago, update it first, from [Settings › Updates](/docs/settings#updates). Keep Lancetta running: when it has not written for a quarter of an hour, the extension says so, and how old its numbers are.
+
+## Show Quota
+
+Each agent's 5-hour and 7-day windows, each model's own week, a refusal by the account, and Lancetta's suggestions with the steps that help.
+
+**↵** on a window draws Lancetta's chart of it: the week so far, last week dotted, the pace carried forward to where it runs out, and the stretch you would be stopped for hatched in amber. The 5-hour window is drawn as Lancetta's clock.
+
+![Show Quota with a week's chart beside the list: the climb so far, last week dotted, and under it the window's dates, what is used, when it resets and how many readings it rests on](/screenshot-raycast-quota-chart.png)
+
+**↵** on a suggestion opens it in full, with its steps and the reading it rests on.
+
+![A suggestion opened in Raycast: Codex has stopped until its reset, the two steps that help, the window it rests on, and beside them its tone, its agent and when it was made](/screenshot-raycast-suggestion.png)
+
+From the same list you can copy the status line Lancetta prints for terminals and bars, open a problem's troubleshooting page, or jump to Lancetta to spend a Codex free reset.
+
+## Agent Sessions
+
+The Claude Code and Codex sessions on Lancetta's wall: the ones working, and the ones waiting on you (a question, an approval, a finished turn). **↵** opens one in your terminal with the command Lancetta uses, or copy it. [Sessions](/docs/sessions) says how the wall works.
+
+![Lancetta's Agent Sessions command in Raycast: the sessions waiting on you first, each with its name, its folder, its agent and how long it has waited, then the ones still working](/screenshot-raycast-sessions.png)
+
+## Token Usage
+
+Claude Code's tokens per day and per project, counted as Lancetta counts them: input, output and cache writes, without the cache reads that would drown everything else. It is current without opening the app. Codex's tokens are in the app's [Usage pane](/docs/the-window#usage).
+
+![Lancetta's Token Usage command in Raycast: the period first, then one row per day, and beside them a bar for each day with the total, the average per active day, the busiest day and what is counted](/screenshot-raycast-token-usage.png)
+
+## Codex Processes
+
+The processes the Codex plugin leaves running, the memory each holds, and the ones whose folder is gone. This command works without the app. Reclaiming them is done in Lancetta, which reads every process exactly before it stops one: [the processes they leave behind](/docs/memory).
+
+## Ask @lancetta
+
+In Raycast AI, `@lancetta` answers from the same readings:
+
+- "Can I start a long Codex run now?"
+- "Which agent sessions are waiting on me?"
+- "How many tokens did Claude Code use this week, and on which project?"
+- "Is Codex holding memory it should not?"
+
+Every tool is read-only.
+
+## Preferences
+
+- **Show Quota**: what is used or what is left, or follow Lancetta's own setting.
+- **Agent Sessions**: the terminal app a session opens in, and whether the sessions you are done with are listed.
+- **Token Usage**: the period, from 7 to 90 days.
+
+## It never asks an agent itself
+
+The extension reads what Lancetta keeps on your Mac, through [the app's own commands](/docs/command-line#lancettas-records-history-sessions-and-tokens), and never asks Claude or Codex itself: no second keychain prompt, no extra request against your quota.
+
+## Privacy
+
+The extension reads Lancetta's files on your Mac and sends nothing anywhere. When you ask `@lancetta`, Raycast AI receives what the tool returns, as with any AI extension. [Privacy](/docs/privacy) covers the app.
+
+## More in the app
+
+Raycast is the quick look. The app does the rest: a suggestion in a notification before an agent stops ([Alerts](/docs/alerts)), the island under [the notch](/docs/the-notch), [desktop widgets](/docs/widgets), [Maintenance](/docs/maintenance) for the files your agents load at every start, reclaiming the processes left behind, and Codex's own token history.
+
+New to Raycast? <a href="https://raycast.com/?via=undolog" rel="sponsored noopener">Get Raycast</a> (affiliate link).
