@@ -178,6 +178,11 @@ describe('Tutorial', () => {
 });
 
 describe('the series', () => {
+  it('says which films have their subtitles in the picture: 01 to 05, and no film after them', () => {
+    // A film from 06 on ships them as files: listed with the flag (copied from 05's entry), it would lose YouTube's captions
+    expect(TUTORIALS.filter((t) => t.burnedIn).map((t) => t.n)).toEqual([1, 2, 3, 4, 5]);
+  });
+
   it('lists each film once, in order, each with its poster', () => {
     const numbers = TUTORIALS.map((t) => t.n);
     expect([...new Set(numbers)].sort((a, b) => a - b)).toEqual(numbers);
