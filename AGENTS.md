@@ -34,7 +34,7 @@ Anything read off a screenshot is **not** a claim and must not become one: the c
 
 ## Tutorials in the docs
 
-`<Tutorial n={N} />` puts a Lancetta Tutorial (the YouTube series, `components/Tutorial/tutorials.ts`) in the docs section that covers it: the poster and a Play pill until clicked, nothing from YouTube before that, a VideoObject in the served HTML. The films' subtitles are burned into the picture, so the player starts with YouTube's own captions off (`TutorialPlayer`, as on findergit-website and netfox-website); the viewer's CC button still works.
+`<Tutorial n={N} />` puts a Lancetta Tutorial (the YouTube series, `components/Tutorial/tutorials.ts`) in the docs section that covers it: the poster and a Play pill until clicked, nothing from YouTube before that, a VideoObject in the served HTML. Films 01 to 05 have their subtitles burned into the picture (`burnedIn: true` in `tutorials.ts`), so for those the player starts with YouTube's own captions off (`TutorialPlayer`, as on findergit-website and netfox-website); the viewer's CC button still works. From 06 on the subtitles ship as files beside the video and the picture carries none (the author's rule, 2026-12-01): list the film without `burnedIn`, and YouTube's captions stay as the viewer has them.
 
 - A film is listed on the day it goes out, with its YouTube id and its `published` time: a page that names a film not listed fails the build, and `Tutorial.test.tsx` fails a page that embeds one before that time (an early embed shows "Video unavailable").
 - Sections: 01 `getting-started` (Install) · 02 `suggestions` (What a suggestion says) · 03 `the-menu` · 04 `the-notch` (Collapsed) · 05 `widgets` (Adding them).

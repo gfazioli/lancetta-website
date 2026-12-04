@@ -16,11 +16,18 @@ const FILM: TutorialFilm = {
   summary: 'Lancetta lives in the menu bar.',
   seconds: 62.2,
   published: '2026-11-12T17:00:00+01:00',
+  burnedIn: true,
 };
+// And one whose subtitles ship as files beside it, as every film from 06 on.
+const CLEAN: TutorialFilm = { ...FILM, n: 99, id: 'lanTutorial99', title: 'Read the window' };
+delete CLEAN.burnedIn;
 
 describe('Tutorial', () => {
-  beforeAll(() => TUTORIALS.push(FILM));
-  afterAll(() => TUTORIALS.splice(TUTORIALS.indexOf(FILM), 1));
+  beforeAll(() => TUTORIALS.push(FILM, CLEAN));
+  afterAll(() => {
+    TUTORIALS.splice(TUTORIALS.indexOf(CLEAN), 1);
+    TUTORIALS.splice(TUTORIALS.indexOf(FILM), 1);
+  });
 
   it('shows the poster as a link to the film, and loads nothing from YouTube', () => {
     const { container } = render(<Tutorial n={0} />);
@@ -45,9 +52,11 @@ describe('Tutorial', () => {
   });
 
   /** The player after a click, with what the page sends it and a way to answer. */
-  function playing() {
-    const { container } = render(<Tutorial n={0} />);
-    fireEvent.click(screen.getByRole('link', { name: /Play Lancetta Tutorial 00/ }));
+  function playing(n = 0) {
+    const { container } = render(<Tutorial n={n} />);
+    fireEvent.click(
+      screen.getByRole('link', { name: new RegExp(`Play Lancetta Tutorial ${twoDigits(n)}`) })
+    );
     const frame = container.querySelector('iframe')!;
     const post = jest.spyOn(frame.contentWindow!, 'postMessage').mockImplementation(() => {});
     const sent = () => post.mock.calls.map(([m]) => JSON.parse(m as string));
@@ -114,6 +123,17 @@ describe('Tutorial', () => {
       later(10_000);
       hear(CAPTIONS);
       expect(unloads()).toEqual([]);
+    });
+
+    it("keeps YouTube's captions for a film whose subtitles are files, and says nothing to the player", () => {
+      const { sent, hear, unloads } = playing(99);
+      later(600);
+      hear(CAPTIONS);
+      hear(PLAYS);
+      later(1500);
+      hear(CAPTIONS);
+      expect(unloads()).toEqual([]);
+      expect(sent()).toEqual([]);
     });
 
     it('listens to its own frame only', () => {
