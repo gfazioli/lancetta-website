@@ -21,6 +21,8 @@ interface TutorialPlayerProps {
   poster: string;
   /** The film's number, title and length: the player's title, and the poster link says Play it. */
   name: string;
+  /** Its subtitles are in the picture (`TutorialFilm.burnedIn`): YouTube's own are turned off. */
+  burnedIn?: boolean;
 }
 
 /**
@@ -37,7 +39,10 @@ interface TutorialPlayerProps {
  * Its words are the image's `alt`, which is the link's name for a screen
  * reader and for the link-text audit; the Play pill says it to the eye.
  *
- * Its captions start off. The words are already in the picture, burned in,
+ * A film whose subtitles ship as files (06 on) keeps YouTube's captions as the
+ * viewer has them set: they are the only words it has. A film with its
+ * subtitles in the picture (`burnedIn`: 01 to 05) starts with YouTube's
+ * captions off. The words are already in the picture, burned in,
  * and YouTube turns its own caption track on by itself for some viewers (it
  * did in a browser whose language is Italian, 2026-11-11: by language or by
  * the viewer's own setting, YouTube does not say), so the same line showed
@@ -55,7 +60,7 @@ interface TutorialPlayerProps {
  * keeps the origin YouTube now requires of an embed (it refuses one without,
  * "Error 153").
  */
-export function TutorialPlayer({ id, poster, name }: TutorialPlayerProps) {
+export function TutorialPlayer({ id, poster, name, burnedIn = false }: TutorialPlayerProps) {
   const [playing, setPlaying] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
 
@@ -65,6 +70,9 @@ export function TutorialPlayer({ id, poster, name }: TutorialPlayerProps) {
       return;
     }
     player.focus();
+    if (!burnedIn) {
+      return; // the film's words are YouTube's captions: nothing to turn off
+    }
 
     const say = (message: object) =>
       player.contentWindow?.postMessage(
@@ -119,7 +127,7 @@ export function TutorialPlayer({ id, poster, name }: TutorialPlayerProps) {
       window.clearInterval(knock);
       window.removeEventListener('message', hear);
     };
-  }, [playing]);
+  }, [playing, burnedIn]);
 
   const play = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {

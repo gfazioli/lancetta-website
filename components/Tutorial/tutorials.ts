@@ -28,6 +28,13 @@ export interface TutorialFilm {
   seconds: number;
   /** When the film went (or goes) public, with its offset. */
   published: string;
+  /**
+   * The film's subtitles are in its picture: 01 to 05, made before the films
+   * shipped them as files beside the video (the author's rule, 2026-12-01). The
+   * player turns YouTube's own captions off for these, or the words show twice;
+   * a film without it keeps them, as the viewer has them set.
+   */
+  burnedIn?: true;
 }
 
 /**
@@ -45,6 +52,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'Lancetta lives in your menu bar and tells you when and how to use your coding agents. In this tutorial, install it from the disk image, let it find Codex and Claude Code, connect Claude Code with one click, and take a first look at the panel.',
     seconds: 70.8,
     published: '2026-11-13T17:55:00+01:00',
+    burnedIn: true,
   },
   {
     n: 2,
@@ -54,6 +62,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'A percentage tells you what is gone; a suggestion tells you what to do next. In this tutorial, read a Lancetta suggestion (what is happening, what to do, what it rests on), what its colour asks of you, and what to do when it says push on, or slow down, or switch agent.',
     seconds: 87.2,
     published: '2026-11-13T18:10:00+01:00',
+    burnedIn: true,
   },
   {
     n: 3,
@@ -63,6 +72,7 @@ export const TUTORIALS: TutorialFilm[] = [
       "Lancetta lives in your menu bar and shows, for each coding agent, a mark, a lamp, how much of the window is spent and when it resets. In this tutorial, read the lamp, open the panel and an agent's card, and read the pace line: how long you can keep going.",
     seconds: 97.6,
     published: '2026-11-13T18:20:00+01:00',
+    burnedIn: true,
   },
   {
     n: 4,
@@ -72,6 +82,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'On a MacBook with a notch, Lancetta also lives under it: one thin bar per agent, red when an agent stops within the hour. In this tutorial, read the collapsed island, point at it to open it, and read the advice at its foot.',
     seconds: 121.4,
     published: '2026-11-16T17:00:00+01:00',
+    burnedIn: true,
   },
   {
     n: 5,
@@ -81,6 +92,7 @@ export const TUTORIALS: TutorialFilm[] = [
       'Lancetta puts the suggestion that matters, and the windows it rests on, on the desktop. In this tutorial, add the widgets from the gallery, read the small and the medium one, see how they stay honest about time, and why nothing on them is said by colour alone.',
     seconds: 121.97,
     published: '2026-11-19T17:00:00+01:00',
+    burnedIn: true,
   },
 ];
 

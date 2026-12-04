@@ -46,6 +46,7 @@ export function Tutorial({ n }: TutorialProps) {
         id={film.id}
         poster={poster}
         name={`Lancetta Tutorial ${number}: ${film.title} (${clock(film.seconds)})`}
+        burnedIn={film.burnedIn}
       />
       <figcaption>
         {`Lancetta Tutorial ${number} · ${film.title} · ${clock(film.seconds)} · `}
