@@ -94,6 +94,15 @@ export const TUTORIALS: TutorialFilm[] = [
     published: '2026-11-19T17:00:00+01:00',
     burnedIn: true,
   },
+  {
+    n: 6,
+    id: 'y5dKerG7sBM',
+    title: 'Usage over weeks, in the window',
+    summary:
+      "Lancetta's window has room for what the panel only sums up. In this tutorial, open it on its Usage pane: the tokens of 7, 30 or 90 days for Claude and Codex, the fullest 5-hour window of each day, and what Codex keeps of its whole history.",
+    seconds: 114.1,
+    published: '2026-12-04T14:16:00+01:00',
+  },
 ];
 
 /** The film numbered `n`; a number with no film is a typo in a page, or a film not out yet, and fails the build. */
