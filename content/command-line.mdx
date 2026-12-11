@@ -256,7 +256,7 @@ Beside the sessions, **`keepAwake`** says whether Lancetta is [keeping the Mac a
 - `since`: when it took hold.
 - `until`: when it lets go unless a session works again; `null` while one works.
 
-While nothing is held, `sessions`, `since` and `until` are `null`.
+While nothing is held, or when `held` is `null`, `sessions`, `since` and `until` are `null`.
 
 **`lancetta tokens --json`** prints Claude Code's tokens per day and per project, counted as the Usage pane counts them, scanned from the transcripts on this Mac when you run it, so today is counted up to `asOf`: `days`, every day of the period with `0` for a quiet one, and `projects`, most first, each with its `tokens` and the `days` that had any. A project is Claude Code's folder for it without your home folder (`code-app` for `~/code/app`, `~` for the home folder itself). The period is the last 30 days; `--days N` takes 1 to 3650.
 
