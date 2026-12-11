@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lancetta 0.74.0 — Release Notes</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --accent:#5a3cc8;
+           --muted:#6b6b73; --code-bg:#f4f4f5; --border:rgba(0,0,0,.12); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1c1c1e; --fg:#ececec; --muted:#9c9ca5; --code-bg:#2c2c2e;
+             --border:rgba(255,255,255,.14); }
+  }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+          color: var(--fg); background: var(--bg); margin: 0 auto;
+          padding: 20px 24px 40px; max-width: 720px; }
+  header.page-header { border-bottom: 1px solid var(--border); padding-bottom: 14px;
+                        margin-bottom: 22px; }
+  header.page-header h1 { font-size: 1.7em; margin: 0 0 4px; letter-spacing: -.02em; }
+  header.page-header .subtitle { color: var(--muted); margin: 0; font-size: .92em; }
+  h1,h2,h3,h4 { letter-spacing: -.01em; margin: 1.5em 0 .5em; }
+  h1 { font-size: 1.4em; } h2 { font-size: 1.2em; } h3 { font-size: 1em; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+  ul, ol { padding-left: 1.4em; } li { margin: 4px 0; }
+  code { font: .9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--code-bg);
+          padding: 1px 5px; border-radius: 3px; }
+  pre { background: var(--code-bg); padding: 12px 14px; border-radius: 6px;
+         overflow-x: auto; font-size: .88em; }
+  pre code { background: transparent; padding: 0; font-size: 1em; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95em; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: var(--code-bg); }
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>Lancetta 0.74.0</h1>
+  <p class="subtitle">Release notes</p>
+</header>
+<h3>Keep the Mac awake while agents work</h3>
+<ul>
+<li>Lancetta now keeps the Mac from going to sleep on its own while a Claude Code session is working, whoever started it (a terminal, a background job, an app), or a Codex session you have open in a terminal or an editor, so a long job is not cut short when the Mac dozes off. It is on by default; <strong>Keep the Mac awake while agents work</strong>, in Settings › General, turns it off.</li>
+<li>A few minutes after the last session stops (eleven when Lancetta refreshes every five minutes) it lets go. The display still sleeps, a laptop still sleeps when you close its lid, and a session waiting on your answer does not count.</li>
+<li>The <strong>Sessions</strong> pane says when Lancetta is keeping the Mac awake, and until when once the last session has stopped.</li>
+</ul>
+<h3>For scripts and agents</h3>
+<ul>
+<li><code class="notranslate">lancetta sessions --json</code> now carries a <code class="notranslate">keepAwake</code> object (<code class="notranslate">enabled</code>, <code class="notranslate">held</code>, <code class="notranslate">sessions</code>, <code class="notranslate">since</code>, <code class="notranslate">until</code>), read from the Mac's own power assertions, so a quit or the setting turned off shows at once.</li>
+<li>Fixed: run from the app, <code class="notranslate">lancetta sessions --json</code> read the hidden agents as none; it now reads them the way the app does.</li>
+</ul>
+<h2>Install</h2>
+<ol>
+<li>Download <code class="notranslate">Lancetta-0.74.0.dmg</code></li>
+<li>Open the DMG and drag Lancetta into Applications</li>
+<li>Launch normally — the app is signed with Apple Developer ID and notarized by Apple</li>
+</ol>
+<h2>Requirements</h2>
+<p>macOS 15 or later.</p>
+</body>
+</html>
