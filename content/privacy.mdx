@@ -58,7 +58,7 @@ A few things in this app are not read-only. Each one but keeping the Mac awake h
 
 **Fix with Claude Code** and **Fix with Codex** start your own agent in Terminal, in the file's repository, with a first message Lancetta wrote, through a one-time script in the temporary folder that deletes itself. From then on it is your session: Claude Code, in plan mode, edits nothing until you approve its plan; Codex is asked to wait for your OK, in a sandbox that writes only in the repository and the file's own folder.
 
-**[Keeping the Mac awake](/docs/sessions#keeping-the-mac-awake)**, on by default, asks macOS not to put the Mac to sleep for being idle while a session on the Sessions wall is working, and stops asking a few minutes after the last one. It writes nothing and changes no system setting. Quitting Lancetta ends it, and **Keep the Mac awake while agents work**, in [Settings › General](/docs/settings#general), turns it off.
+**[Keeping the Mac awake](/docs/sessions#keeping-the-mac-awake)**, on by default, asks macOS not to put the Mac to sleep for being idle while a session on the Sessions wall is working, and stops asking a few minutes after the last one. It writes no file and changes no system setting; each hold taken, changed or let go is noted in macOS's own log on this Mac, by its count of sessions alone. To report the hold, `lancetta sessions --json` reads macOS's list of what keeps the Mac awake and keeps only Lancetta's own entry. Quitting Lancetta ends it, and **Keep the Mac awake while agents work**, in [Settings › General](/docs/settings#general), turns it off.
 
 ## What it writes
 

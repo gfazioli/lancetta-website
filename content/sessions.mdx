@@ -77,7 +77,7 @@ A Mac nobody touches goes to sleep once the timer set in System Settings runs ou
 
 - **What counts**: every session the wall shows as working, of the agents you watch: Claude Code's, in a terminal or in the background, whoever started it, and Codex's, the ones you have open. They are counted from the lists Lancetta reads at each refresh, as the cards are.
 - **What does not**: a session on [Your turn](#four-cards), since nothing moves until you answer; what never reaches the wall, a `codex exec` run or a session Claude Code started in Codex; an agent you do not watch; and a list Lancetta [could not read](#when-the-wall-is-not-current), which counts no session.
-- **When it lets go**: five minutes after the last refresh that saw a session working, or eleven when Lancetta refreshes every five minutes, so the hold outlasts the gap between two refreshes. A session that starts working again in that time keeps it, with no gap. Quitting Lancetta or turning the setting off lets go at once, and macOS drops by itself what a crashed app held. Lists that stop arriving let go on the same timer, so a wall that is stuck never keeps the Mac awake for hours.
+- **When it lets go**: five minutes after the last refresh that saw a session working, or eleven when Lancetta refreshes every five minutes, so the hold outlasts the gap between two refreshes. A session that starts working again in that time keeps it, with no gap. One that leaves the list while it works, its terminal closed, counts until the wall believes it gone (half a minute of missing, longer when every session goes at once), so the minutes start from then. Quitting Lancetta or turning the setting off lets go at once, and macOS drops by itself what a crashed app held. Lists that stop arriving let go on the same timer, so a wall that is stuck never keeps the Mac awake for hours.
 - **What still sleeps**: the display, on its own timer; a laptop whose lid you close; and the Mac when you choose Sleep yourself. Lancetta changes no system setting.
 
 While it holds, a line under the Sessions pane's headline says so, beside a cup: *Keeping the Mac awake: 2 sessions working.* In the minutes after the last one stops it says until when: *Keeping the Mac awake until 15:52: no session is working now.* Its tooltip says the display still sleeps and where to turn it off. No line, nothing held.
@@ -92,7 +92,7 @@ The line gives how long it has held and the hold's name, which carries the count
 
 ### What it does not cover
 
-- **A session waiting on a command it left running.** A session that ends its turn to wait for a long background command, a render or a review, can read as waiting on you rather than working. Lancetta then lets go five minutes after that turn, and the Mac may go to sleep under the command.
+- **A session waiting on a command it left running.** A session that ends its turn to wait for a long background command, a render or a review, can read as waiting on you rather than working. Lancetta then lets go a few minutes after that turn, on the timer above, and the Mac may go to sleep under the command.
 - **Battery or power adapter**: it holds the same on both, so a laptop on battery stays awake while a session works.
 - **Work that is not a session**: a build, a download or a render you start yourself counts for nothing.
 
