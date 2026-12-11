@@ -71,6 +71,31 @@ These used to be two cards in [Maintenance](/docs/maintenance), which no longer 
 
 Sessions of one agent working side by side spend its window together. When two or more of them are working and the window is heading for a stop before its reset, the [stop suggestion](/docs/suggestions#what-helps) says so first: *2 sessions of Claude are working at once: pause the ones that can wait.* It counts only from lists read now, never from a wall left from before.
 
+## Keeping the Mac awake
+
+A Mac nobody touches goes to sleep once the timer set in System Settings runs out, and a long job an agent is working on stops with it. So while a session on the wall is **working**, Lancetta keeps the Mac from going to sleep on its own, and lets go a few minutes after the last one stops. It is on by default: **Keep the Mac awake while agents work**, under Sleep in [Settings › General](/docs/settings#general), turns it off.
+
+- **What counts**: every session the wall shows as working, of the agents you watch: Claude Code's, in a terminal or in the background, whoever started it, and Codex's, the ones you have open. They are counted from the lists Lancetta reads at each refresh, as the cards are.
+- **What does not**: a session on [Your turn](#four-cards), since nothing moves until you answer; what never reaches the wall, a `codex exec` run or a session Claude Code started in Codex; an agent you do not watch; and a list Lancetta [could not read](#when-the-wall-is-not-current), which counts no session.
+- **When it lets go**: five minutes after the last refresh that saw a session working, or eleven when Lancetta refreshes every five minutes, so the hold outlasts the gap between two refreshes. A session that starts working again in that time keeps it, with no gap. Quitting Lancetta or turning the setting off lets go at once, and macOS drops by itself what a crashed app held. Lists that stop arriving let go on the same timer, so a wall that is stuck never keeps the Mac awake for hours.
+- **What still sleeps**: the display, on its own timer; a laptop whose lid you close; and the Mac when you choose Sleep yourself. Lancetta changes no system setting.
+
+While it holds, a line under the Sessions pane's headline says so, beside a cup: *Keeping the Mac awake: 2 sessions working.* In the minutes after the last one stops it says until when: *Keeping the Mac awake until 15:52: no session is working now.* Its tooltip says the display still sleeps and where to turn it off. No line, nothing held.
+
+From a terminal, macOS's own list of what keeps the Mac awake has a line for Lancetta while it holds:
+
+```sh
+pmset -g assertions | grep Lancetta
+```
+
+The line gives how long it has held and the hold's name, which carries the count: `Lancetta: 2 sessions working`, or in the minutes after the last session, `Lancetta: no session working, holding for the grace`. [`lancetta sessions --json`](/docs/command-line#lancettas-records-history-sessions-and-tokens) reads the same hold, for a script or an agent.
+
+### What it does not cover
+
+- **A session waiting on a command it left running.** A session that ends its turn to wait for a long background command, a render or a review, can read as waiting on you rather than working. Lancetta then lets go five minutes after that turn, and the Mac may go to sleep under the command.
+- **Battery or power adapter**: it holds the same on both, so a laptop on battery stays awake while a session works.
+- **Work that is not a session**: a build, a download or a render you start yourself counts for nothing.
+
 ## Without opening the window
 
 - **In the panel**, a **Sessions** card joins the deck while any session is up, and opens into the first of them, each with Open and Done.

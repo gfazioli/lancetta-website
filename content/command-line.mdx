@@ -248,6 +248,16 @@ A window is `fiveHour`, `sevenDay`, or a model's `id` from `models`. Its reading
 
 **`lancetta sessions --json`** prints the [Sessions](/docs/sessions) wall as Lancetta shows it: what waits on you (`yourTurn`), what is working, then the concluded sessions (`done`), the latest first. Each session has its `agent` (`claude` or `codex`), `kind`, `column`, `status`, `title`, `cwd`, `started`, `since`, `worked` and `waited` in seconds, `doneAt` and `doneBy`, its ids (`room`, `conversation`, `thread`), and **`opening`**, the command Lancetta's own Open runs: `binary` (`claude` or `codex`), `arguments` quoted for zsh, the `folder` to start in when the command needs one, and the whole `line`. Run `binary` through your own path to it, followed by `arguments`. When nothing opens a session, `opening` is `null` and `opensNot` says why: `working` (a Codex turn is running), `ownTerminal` (an interactive session still runs in its own terminal), `notListed` (its background session is gone) or `noID` (Lancetta recorded nothing that opens it). It holds your sessions' names and folders: what you pass on is yours to choose.
 
+Beside the sessions, **`keepAwake`** says whether Lancetta is [keeping the Mac awake](/docs/sessions#keeping-the-mac-awake) for them. It is read from macOS's own list of what keeps the Mac awake (the one `pmset -g assertions` prints), not from what the app last wrote, so a quit, a crash or the setting turned off shows at once.
+
+- `enabled`: the setting.
+- `held`: whether Lancetta holds it now; `null` when that list could not be read.
+- `sessions`: the working sessions it holds for; `0` in the minutes after the last one stopped.
+- `since`: when it took hold.
+- `until`: when it lets go unless a session works again; `null` while one works.
+
+While nothing is held, `sessions`, `since` and `until` are `null`.
+
 **`lancetta tokens --json`** prints Claude Code's tokens per day and per project, counted as the Usage pane counts them, scanned from the transcripts on this Mac when you run it, so today is counted up to `asOf`: `days`, every day of the period with `0` for a quiet one, and `projects`, most first, each with its `tokens` and the `days` that had any. A project is Claude Code's folder for it without your home folder (`code-app` for `~/code/app`, `~` for the home folder itself). The period is the last 30 days; `--days N` takes 1 to 3650.
 
 ## What may change
