@@ -15,6 +15,19 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         -->
         <!-- release.sh inserts new <item> entries right below this marker -->
         <item>
+            <title>Version 0.75.1</title>
+            <pubDate>Tue, 22 Dec 2026 12:23:15 +0000</pubDate>
+            <sparkle:version>745</sparkle:version>
+            <sparkle:shortVersionString>0.75.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink sparkle:edSignature="FmoUzlkfP4Y2xveeG6ppCq441SqX0Yq7JDMFr62uapbqe75XFPUKijO4ykIk8BDXF5/+9gjg8PfdXR6RKLJ8DA==" sparkle:length="2352">https://lancetta.app/release-notes/0.75.1.html</sparkle:releaseNotesLink>
+            <enclosure
+                url="https://github.com/gfazioli/lancetta-website/releases/download/v0.75.1/Lancetta-0.75.1.dmg"
+                sparkle:edSignature="1L3pih+32g205ZrT7p7WDuaauGo2bpjWxlehldjvzBYYDeTFgbBF6W4o5dj7JMl44xh92j/L/3qMYRXXIk2GDA==" length="24196734"
+                type="application/octet-stream" />
+        </item>
+
+        <item>
             <title>Version 0.75.0</title>
             <pubDate>Mon, 14 Dec 2026 21:46:09 +0000</pubDate>
             <sparkle:version>742</sparkle:version>
@@ -744,6 +757,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Qa1I/r3p1oeQ9jbCDlITPzxU9SVw+00/Jnw7wko9UBJC/Ic8+H1Yw7H1OrTBc1Yidpg1rxFGiknqrVd6Qy/tBg==
-length: 53080
+edSignature: in8hPmVmzOaf46rnpJgfR1kWapiV5JCdVhWrt3tGNgQrH8aKn4rKusNjLT0RjZjVNzSyGOX4aAm8fqU5Pv/ECA==
+length: 53999
 -->
