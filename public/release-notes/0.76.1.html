@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lancetta 0.76.1: Release Notes</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --accent:#5a3cc8;
+           --muted:#6b6b73; --code-bg:#f4f4f5; --border:rgba(0,0,0,.12); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1c1c1e; --fg:#ececec; --muted:#9c9ca5; --code-bg:#2c2c2e;
+             --border:rgba(255,255,255,.14); }
+  }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+          color: var(--fg); background: var(--bg); margin: 0 auto;
+          padding: 20px 24px 40px; max-width: 720px; }
+  header.page-header { border-bottom: 1px solid var(--border); padding-bottom: 14px;
+                        margin-bottom: 22px; }
+  header.page-header h1 { font-size: 1.7em; margin: 0 0 4px; letter-spacing: -.02em; }
+  header.page-header .subtitle { color: var(--muted); margin: 0; font-size: .92em; }
+  h1,h2,h3,h4 { letter-spacing: -.01em; margin: 1.5em 0 .5em; }
+  h1 { font-size: 1.4em; } h2 { font-size: 1.2em; } h3 { font-size: 1em; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+  ul, ol { padding-left: 1.4em; } li { margin: 4px 0; }
+  code { font: .9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--code-bg);
+          padding: 1px 5px; border-radius: 3px; }
+  pre { background: var(--code-bg); padding: 12px 14px; border-radius: 6px;
+         overflow-x: auto; font-size: .88em; }
+  pre code { background: transparent; padding: 0; font-size: 1em; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95em; }
+  th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+  th { background: var(--code-bg); }
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>Lancetta 0.76.1</h1>
+  <p class="subtitle">Release notes</p>
+</header>
+<h3>Maintenance</h3>
+<ul>
+<li>The confirmation of a fix now appears over the foot of the pane, always in sight. It used to sit at the top of the page: if you applied a fix from lower down, you didn't see it, and the page moved down for six seconds.</li>
+<li>A card with nothing to fix now opens on all its files, and Launch Weight on every project when none is over or near the limit. Both used to open on an empty list, such as "Needs Fixing (0)". With a project over or near the limit, Launch Weight still opens on those at risk.</li>
+<li>The bars in Launch Weight now line up, so you can compare one project with another.</li>
+<li>Maintenance now says which agents load a file that Claude Code skips. It used to say that the file loads "in every session", right above the warning that Claude Code skips it.</li>
+<li>In the preview of a fix, unchanged and blank lines are no longer taller than the others.</li>
+<li>In a narrow window, the title of an open card stays on one line, file names stay readable and Launch Weight's bars get more room.</li>
+</ul>
+<h3>Sessions</h3>
+<ul>
+<li>The confirmation after deleting a session, or after removing one from the Saved card, appears at the foot of the pane too.</li>
+</ul>
+</body>
+</html>
