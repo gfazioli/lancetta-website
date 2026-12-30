@@ -103,6 +103,15 @@ export const TUTORIALS: TutorialFilm[] = [
     seconds: 114.1,
     published: '2026-12-04T14:16:00+01:00',
   },
+  {
+    n: 7,
+    id: 'rvrrWyfctuY',
+    title: 'Fix what your agents load: CLAUDE.md and AGENTS.md',
+    summary:
+      "Every session of a coding agent starts by reading its instruction files, and most mistakes in them are silent. In this tutorial, open Lancetta's Maintenance pane, read a warning, fix an AGENTS.md that Claude Code skips, see it load, and hand the rest to Claude Code in plan mode.",
+    seconds: 111.8,
+    published: '2026-12-30T12:19:08+01:00',
+  },
 ];
 
 /** The film numbered `n`; a number with no film is a typo in a page, or a film not out yet, and fails the build. */
