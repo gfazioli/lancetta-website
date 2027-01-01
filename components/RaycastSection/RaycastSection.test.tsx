@@ -19,6 +19,10 @@ describe('RaycastSection', () => {
       expect(page).toContain(need);
       expect(text).toContain(need);
     }
+    // The app itself: a recent one, kept running.
+    expect(page).toContain('a recent Lancetta');
+    expect(page).toContain('Keep Lancetta running');
+    expect(text).toContain('Lancetta app, up to date: keep it running');
   });
 
   it('names no version of Lancetta (docs/content.md)', () => {

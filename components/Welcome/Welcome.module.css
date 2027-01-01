@@ -609,6 +609,14 @@
   line-height: 1.55;
 }
 
+.raycastNeeds p {
+  margin: 0;
+}
+
+.raycastNeeds p + p {
+  margin-top: rem(8px);
+}
+
 .raycastNeeds strong {
   color: var(--lan-ink);
   font-weight: 700;
