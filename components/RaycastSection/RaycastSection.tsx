@@ -27,7 +27,9 @@ import classes from '../Welcome/Welcome.module.css';
  * It sits after "Built for macOS" on purpose: the decisions lead the page, and
  * Raycast is one more place the app shows them, not a reason to use it. Every
  * row says only what the extension's README says it does; the home page names
- * no version and no mechanism (docs/content.md), the docs page does.
+ * no version of Lancetta and no mechanism (docs/content.md), the docs page
+ * does. What the extension needs is what /docs/raycast says, and the test holds
+ * the two together.
  *
  * No `.module.css` of its own: a new component on the home page is styled
  * through its host's module (AGENTS.md), so its rules are the `raycast*` ones
@@ -204,7 +206,9 @@ export function RaycastSection() {
           <Text component="p" className={classes.raycastNeeds}>
             <strong>A companion to the app, not a replacement.</strong> The extension shows what
             Lancetta reads on your Mac and never asks Claude or Codex itself, so it spends nothing
-            of your quota. It needs the free Lancetta app, running, for its numbers to stay fresh.{' '}
+            of your quota. It needs Raycast 2, which runs on macOS Tahoe with Apple silicon, and
+            Raycast Pro if you want to ask @lancetta: Raycast AI is part of it. It also needs the
+            free Lancetta app, up to date and running, for its numbers to stay fresh.{' '}
             <Anchor component={Link} href="/download">
               Download for macOS&nbsp;→
             </Anchor>
