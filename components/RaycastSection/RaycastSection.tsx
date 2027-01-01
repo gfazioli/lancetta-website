@@ -203,16 +203,21 @@ export function RaycastSection() {
           >
             Install from the Raycast Store
           </Button>
-          <Text component="p" className={classes.raycastNeeds}>
-            <strong>A companion to the app, not a replacement.</strong> The extension shows what
-            Lancetta reads on your Mac and never asks Claude or Codex itself, so it spends nothing
-            of your quota. It needs Raycast 2, which runs on macOS Tahoe with Apple silicon, and
-            Raycast Pro if you want to ask @lancetta: Raycast AI is part of it. It also needs the
-            free Lancetta app, up to date and running, for its numbers to stay fresh.{' '}
-            <Anchor component={Link} href="/download">
-              Download for macOS&nbsp;→
-            </Anchor>
-          </Text>
+          <div className={classes.raycastNeeds}>
+            <p>
+              <strong>A companion to the app, not a replacement.</strong> It shows what Lancetta
+              reads on your Mac and never asks Claude or Codex itself, so it spends nothing of your
+              quota.
+            </p>
+            <p>
+              It needs Raycast 2, on macOS Tahoe with Apple silicon, and Raycast Pro only to ask
+              @lancetta. It also needs the free Lancetta app, up to date: keep it running, so the
+              numbers stay fresh.{' '}
+              <Anchor component={Link} href="/download" inherit>
+                Download for macOS&nbsp;→
+              </Anchor>
+            </p>
+          </div>
           <Text component="p" className={classes.raycastAside}>
             Don’t have Raycast?{' '}
             <Anchor
